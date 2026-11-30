@@ -157,6 +157,8 @@ internal partial class FMain : ExForm
     {
         AppRegistry.RegisterJumpList(GlobalResources.RRecentFiles);
         AppUpdates.CheckOnStartup(this, _ctx.Config);
+        // schema podla rezimu Windows aj po jeho zmene za behu
+        SystemTheme.Follow(_ctx.Session, this, UpdateMainUi);
         StartMcp();
 
         // cesta zadana ako argument ma prednost pred poslednou otvorenou instalaciou

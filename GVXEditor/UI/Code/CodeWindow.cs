@@ -5,6 +5,7 @@ using GVXEditor.Domain.Rules;
 using GVXEditor.Domain.Server;
 using GVXEditor.Properties;
 using ToolsCore.CodeEditor;
+using ToolsCore.Tools;
 
 namespace GVXEditor.UI.Code;
 
@@ -20,7 +21,7 @@ internal static class CodeWindow
     public static IReadOnlyList<string> BoardParameters { get; } = ["oVlak", "oTable", "oWebData"];
 
     /// <summary>
-    /// Editory kodu VB.NET v teme programu. Mena servera pre dopĺňanie sa nacitaju na pozadi.
+    /// Editory kodu VB.NET v teme programu (aj po zmene schemy za behu). Mena servera pre dopĺňanie sa nacitaju na pozadi.
     /// </summary>
     /// <param name="context">kontext editora</param>
     /// <param name="owner">okno - mena sa doplnia, ak este nie je zatvorene</param>
@@ -30,8 +31,15 @@ internal static class CodeWindow
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(owner);
-        foreach (var box in boxes)
-            box.UseVisualBasic(context.UsingStyle, context.Config.Fonts.EditorFont);
+        void ApplyTheme()
+        {
+            foreach (var box in boxes)
+                box.UseVisualBasic(context.UsingStyle, context.Config.Fonts.EditorFont);
+        }
+
+        ApplyTheme();
+        // farby editora (zvyraznenie, posuvniky, doplnanie) tema okna neprefarbi
+        owner.WhenThemeChanged(ApplyTheme);
 
         if (context.Workspace is not { } workspace)
             return;
