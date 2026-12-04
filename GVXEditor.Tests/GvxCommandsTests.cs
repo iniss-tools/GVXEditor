@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows.Forms;
 using GVXEditor.UI;
 
@@ -22,5 +23,27 @@ public class GvxCommandsTests
 
         var shortcuts = GvxCommands.All.Where(command => command.DefaultKeys != Keys.None).Select(command => command.DefaultKeys).ToList();
         Assert.HasCount(shortcuts.Count, shortcuts.Distinct().ToList());
+    }
+
+    [TestMethod]
+    [DataRow("sk")]
+    [DataRow("cs")]
+    public void All_TextyVJazykuProgramuNieIdentifikatory(string culture)
+    {
+        // strom skratiek bez hlavneho okna (snimky dokumentacie) ukazuje texty z katalogu
+        var old = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            foreach (var command in GvxCommands.All)
+            {
+                Assert.IsFalse(string.IsNullOrWhiteSpace(command.Text), command.Id);
+                Assert.AreNotEqual(command.Id, command.Text);
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = old;
+        }
     }
 }

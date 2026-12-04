@@ -41,12 +41,12 @@ internal static class GvxCommands
 
     public static CommandInfo AppSettings => new("AppSettings", Resources.Cmd_AppSettings, Shortcut.CtrlShiftN);
 
-    // text = identifikator: v strome skratiek sa ukaze text polozky ponuky
-    public static CommandInfo InfoApp => new(nameof(InfoApp), nameof(InfoApp), Shortcut.None);
-    public static CommandInfo CheckUpdates => new(nameof(CheckUpdates), nameof(CheckUpdates), Shortcut.None);
-    public static CommandInfo ShowLogs => new(nameof(ShowLogs), nameof(ShowLogs), Shortcut.None);
-    public static CommandInfo ReportBug => new(nameof(ReportBug), nameof(ReportBug), Shortcut.None);
-    public static CommandInfo SuggestFeature => new(nameof(SuggestFeature), nameof(SuggestFeature), Shortcut.None);
+    // spolocne prikazy ponuky Pomocnik s textami z ToolsCore
+    public static CommandInfo InfoApp => HelpCommands.InfoApp;
+    public static CommandInfo CheckUpdates => HelpCommands.CheckUpdates;
+    public static CommandInfo ShowLogs => HelpCommands.ShowLogs;
+    public static CommandInfo ReportBug => HelpCommands.ReportBug;
+    public static CommandInfo SuggestFeature => HelpCommands.SuggestFeature;
 
     /// <summary>
     /// Vsetky prikazy hlavneho okna pre nastavenia skratiek (strom ich zoradi podla ponuky okna).
