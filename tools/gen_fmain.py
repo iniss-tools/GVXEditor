@@ -74,6 +74,10 @@ file_menu = menu('tsmiFile', ('&Súbor', '&Soubor'), children=[
     menu('tsmimCheck', ('&Skontrolovať inštaláciu', '&Zkontrolovat instalaci'), 'document-search'),
     menu('tsmimVerifyServer', ('Overiť &kódom servera', 'Ověřit &kódem serveru'), 'document-checkmark'),
     menu('tsmimReload', ('O&bnoviť', 'O&bnovit'), 'arrow-reset'),
+    sep('tssFile2'),
+    menu('tsmimExportTrains', ('&Vlaky do tabuľky...', '&Vlaky do tabulky...'), 'document-table'),
+    menu('tsmimPrintTrains', ('&Tlačiť zoznam vlakov stanice...', '&Tisknout seznam vlaků stanice...'), 'print'),
+    menu('tsmimCompare', ('&Porovnať grafikony...', '&Porovnat grafikony...'), 'compare'),
 ])
 
 
@@ -113,6 +117,7 @@ group_menu = menu('tsmiGroup', ('&Grafikon', '&Grafikon'), children=[
 view_menu = menu('tsmiView', ('&Zobraziť', '&Zobrazit'), children=[
     menu('tsmimViewInstallation', ('&Inštalácia', '&Instalace'), 'folder'),
     menu('tsmimViewAnalysis', ('&Kontrola inštalácie', '&Kontrola instalace'), 'document-search'),
+    menu('tsmimViewCompare', ('&Porovnanie grafikonov', '&Porovnání grafikonů'), 'compare'),
     sep('tssView1'),
     menu('tsmimResetLayout', ('&Obnoviť rozloženie okna', '&Obnovit rozložení okna')),
 ])

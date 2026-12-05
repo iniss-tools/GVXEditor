@@ -27,7 +27,10 @@ internal sealed record VariantRow(GvVariant Variant, int Index, string Validity,
             Count(train.ActiveDaysOf(variant)), variant.Operator, ValueTexts.VariantFlags(variant.Flags), FirstLine(variant.Note))).ToList();
     }
 
-    private static string ValidityText(string validity) => validity switch
+    /// <summary>
+    /// Datumova poznamka pre obsluhu: prazdna = denne.
+    /// </summary>
+    internal static string ValidityText(string validity) => validity switch
     {
         "" => Resources.Validity_Daily,
         "-" or "--" => Resources.Validity_Never,

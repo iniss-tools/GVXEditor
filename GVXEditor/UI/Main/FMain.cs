@@ -35,6 +35,7 @@ internal partial class FMain : ExForm
         InitializeComponent();
         components?.Add(_serverTimer);
         _analysisView = new AnalysisView(_ctx, Navigate);
+        _compareView = CreateCompareView();
         InitDocking();
 
         foreach (var grid in new[] { dgvTrains, dgvVariants, dgvStops, dgvStation })
@@ -66,6 +67,8 @@ internal partial class FMain : ExForm
         CreateViewCommands();
         CreateSetupCommands();
         CreateCodeCommands();
+        CreateExportCommands();
+        CreateCompareCommands();
         _commands.Add(GvxCommands.AppSettings, ShowAppSettings).Bind(tsmimAppSettings, tsbAppSettings);
         _commands.Add(GvxCommands.InfoApp, ShowInfoApp).Bind(tsmimInfoApp, tsbInfoApp);
         _commands.Add(GvxCommands.CheckUpdates, () => AppUpdates.CheckNow(this), () => AppUpdates.Available).Bind(tsmimCheckUpdates);

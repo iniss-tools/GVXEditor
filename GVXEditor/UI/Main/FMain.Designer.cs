@@ -117,6 +117,10 @@
             this.tsmimCheck = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimVerifyServer = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimReload = new ToolsCore.Icons.IconToolStripMenuItem();
+            this.tssFile2 = new System.Windows.Forms.ToolStripSeparator();
+            this.tsmimExportTrains = new ToolsCore.Icons.IconToolStripMenuItem();
+            this.tsmimPrintTrains = new ToolsCore.Icons.IconToolStripMenuItem();
+            this.tsmimCompare = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmiEdit = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmimUndo = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimRedo = new ToolsCore.Icons.IconToolStripMenuItem();
@@ -131,6 +135,7 @@
             this.tsmiView = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmimViewInstallation = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimViewAnalysis = new ToolsCore.Icons.IconToolStripMenuItem();
+            this.tsmimViewCompare = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tssView1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmimResetLayout = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiGroup = new System.Windows.Forms.ToolStripMenuItem();
@@ -605,7 +610,11 @@
             this.tsmimSave,
             this.tsmimCheck,
             this.tsmimVerifyServer,
-            this.tsmimReload});
+            this.tsmimReload,
+            this.tssFile2,
+            this.tsmimExportTrains,
+            this.tsmimPrintTrains,
+            this.tsmimCompare});
             resources.ApplyResources(this.tsmiFile, "tsmiFile");
             this.tsmiFile.Name = "tsmiFile";
             // 
@@ -649,6 +658,29 @@
             resources.ApplyResources(this.tsmimReload, "tsmimReload");
             this.tsmimReload.IconName = "arrow-reset";
             this.tsmimReload.Name = "tsmimReload";
+            // 
+            // tssFile2
+            // 
+            resources.ApplyResources(this.tssFile2, "tssFile2");
+            this.tssFile2.Name = "tssFile2";
+            // 
+            // tsmimExportTrains
+            // 
+            resources.ApplyResources(this.tsmimExportTrains, "tsmimExportTrains");
+            this.tsmimExportTrains.IconName = "document-table";
+            this.tsmimExportTrains.Name = "tsmimExportTrains";
+            // 
+            // tsmimPrintTrains
+            // 
+            resources.ApplyResources(this.tsmimPrintTrains, "tsmimPrintTrains");
+            this.tsmimPrintTrains.IconName = "print";
+            this.tsmimPrintTrains.Name = "tsmimPrintTrains";
+            // 
+            // tsmimCompare
+            // 
+            resources.ApplyResources(this.tsmimCompare, "tsmimCompare");
+            this.tsmimCompare.IconName = "compare";
+            this.tsmimCompare.Name = "tsmimCompare";
             // 
             // tsmiEdit
             // 
@@ -733,6 +765,7 @@
             this.tsmiView.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsmimViewInstallation,
             this.tsmimViewAnalysis,
+            this.tsmimViewCompare,
             this.tssView1,
             this.tsmimResetLayout});
             resources.ApplyResources(this.tsmiView, "tsmiView");
@@ -749,6 +782,12 @@
             resources.ApplyResources(this.tsmimViewAnalysis, "tsmimViewAnalysis");
             this.tsmimViewAnalysis.IconName = "document-search";
             this.tsmimViewAnalysis.Name = "tsmimViewAnalysis";
+            // 
+            // tsmimViewCompare
+            // 
+            resources.ApplyResources(this.tsmimViewCompare, "tsmimViewCompare");
+            this.tsmimViewCompare.IconName = "compare";
+            this.tsmimViewCompare.Name = "tsmimViewCompare";
             // 
             // tssView1
             // 
@@ -1439,6 +1478,10 @@
         private ToolsCore.Icons.IconToolStripMenuItem tsmimCheck;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimVerifyServer;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimReload;
+        private System.Windows.Forms.ToolStripSeparator tssFile2;
+        private ToolsCore.Icons.IconToolStripMenuItem tsmimExportTrains;
+        private ToolsCore.Icons.IconToolStripMenuItem tsmimPrintTrains;
+        private ToolsCore.Icons.IconToolStripMenuItem tsmimCompare;
         private System.Windows.Forms.ToolStripMenuItem tsmiEdit;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimUndo;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimRedo;
@@ -1453,6 +1496,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiView;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimViewInstallation;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimViewAnalysis;
+        private ToolsCore.Icons.IconToolStripMenuItem tsmimViewCompare;
         private System.Windows.Forms.ToolStripSeparator tssView1;
         private System.Windows.Forms.ToolStripMenuItem tsmimResetLayout;
         private System.Windows.Forms.ToolStripMenuItem tsmiGroup;

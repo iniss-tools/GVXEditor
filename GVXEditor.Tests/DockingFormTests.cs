@@ -69,11 +69,13 @@ public class DockingFormTests
         using var form = MainWindow(Context());
         var dock = Field<ExDockManager>(form, "_dock");
 
-        CollectionAssert.AreEqual(new[] { "Installation", "Analysis" }, dock.Panels.Select(panel => panel.Key).ToArray());
+        CollectionAssert.AreEqual(new[] { "Installation", "Analysis", "Compare" }, dock.Panels.Select(panel => panel.Key).ToArray());
         Assert.AreSame(Panel(form, "Installation"), Field<TreeView>(form, "tvData").Parent);
         Assert.AreSame(dock.Document, Field<Panel>(form, "pDocument").Parent);
-        Assert.IsTrue(dock.Panels.All(panel => panel.IsShown));
-        Assert.AreEqual((ExDockSide.Left, ExDockSide.Bottom), (Panel(form, "Installation").Side, Panel(form, "Analysis").Side));
+        // porovnanie je skryte, kym sa neporovnava
+        Assert.AreEqual((true, true, false), (Panel(form, "Installation").IsShown, Panel(form, "Analysis").IsShown, Panel(form, "Compare").IsShown));
+        Assert.AreEqual((ExDockSide.Left, ExDockSide.Bottom, ExDockSide.Bottom),
+            (Panel(form, "Installation").Side, Panel(form, "Analysis").Side, Panel(form, "Compare").Side));
     });
 
     [TestMethod]
@@ -100,7 +102,7 @@ public class DockingFormTests
     {
         using var form = MainWindow(Context("<nie je rozlozenie />"));
 
-        Assert.IsTrue(Field<ExDockManager>(form, "_dock").Panels.All(panel => panel.IsShown));
+        Assert.IsTrue(Field<ExDockManager>(form, "_dock").Panels.All(panel => panel.IsShown == (panel.Key != "Compare")));
     });
 
     [TestMethod]

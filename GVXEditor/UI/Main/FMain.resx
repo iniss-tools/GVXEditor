@@ -756,6 +756,15 @@
   <data name="tsmimReload.Text" xml:space="preserve">
     <value>O&amp;bnoviť</value>
   </data>
+  <data name="tsmimExportTrains.Text" xml:space="preserve">
+    <value>&amp;Vlaky do tabuľky...</value>
+  </data>
+  <data name="tsmimPrintTrains.Text" xml:space="preserve">
+    <value>&amp;Tlačiť zoznam vlakov stanice...</value>
+  </data>
+  <data name="tsmimCompare.Text" xml:space="preserve">
+    <value>&amp;Porovnať grafikony...</value>
+  </data>
   <data name="tsmiEdit.Text" xml:space="preserve">
     <value>Úp&amp;ravy</value>
   </data>
@@ -791,6 +800,9 @@
   </data>
   <data name="tsmimViewAnalysis.Text" xml:space="preserve">
     <value>&amp;Kontrola inštalácie</value>
+  </data>
+  <data name="tsmimViewCompare.Text" xml:space="preserve">
+    <value>&amp;Porovnanie grafikonov</value>
   </data>
   <data name="tsmimResetLayout.Text" xml:space="preserve">
     <value>&amp;Obnoviť rozloženie okna</value>
@@ -2227,6 +2239,30 @@
   <data name="&gt;&gt;tsmimReload.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
+  <data name="&gt;&gt;tssFile2.Name" xml:space="preserve">
+    <value>tssFile2</value>
+  </data>
+  <data name="&gt;&gt;tssFile2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tsmimExportTrains.Name" xml:space="preserve">
+    <value>tsmimExportTrains</value>
+  </data>
+  <data name="&gt;&gt;tsmimExportTrains.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tsmimPrintTrains.Name" xml:space="preserve">
+    <value>tsmimPrintTrains</value>
+  </data>
+  <data name="&gt;&gt;tsmimPrintTrains.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tsmimCompare.Name" xml:space="preserve">
+    <value>tsmimCompare</value>
+  </data>
+  <data name="&gt;&gt;tsmimCompare.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;tsmiEdit.Name" xml:space="preserve">
     <value>tsmiEdit</value>
   </data>
@@ -2309,6 +2345,12 @@
     <value>tsmimViewAnalysis</value>
   </data>
   <data name="&gt;&gt;tsmimViewAnalysis.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tsmimViewCompare.Name" xml:space="preserve">
+    <value>tsmimViewCompare</value>
+  </data>
+  <data name="&gt;&gt;tsmimViewCompare.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tssView1.Name" xml:space="preserve">

@@ -113,6 +113,9 @@ internal sealed class Iniss2Workspace
     /// <summary>Stav pri otvoreni instalacie (napr. na porovnanie s AGV.xml servera).</summary>
     public WorkspaceState LoadedState { get; }
 
+    /// <summary>Stav posledneho ulozenia (pri otvoreni stav na disku) - porovnanie s neulozenymi zmenami.</summary>
+    public WorkspaceState SavedState => _saved;
+
     /// <summary>Kroky spat a znova.</summary>
     public UndoHistory<WorkspaceState> History { get; }
 
@@ -537,17 +540,23 @@ internal sealed class Iniss2Workspace
     }
 
     /// <summary>
-    /// Grafikon stanice tak, ako ho vidi server (kolaje, platna varianta v den), s vlakmi aktualneho stavu vratane neulozenych
-    /// zmien. Grafikon bez nacitanych vlakov cita subor.
+    /// Grafikon stanice tak, ako ho vidi server (kolaje, platna varianta v den), s vlakmi, kolajami a MOS.xml aktualneho stavu
+    /// vratane neulozenych zmien. Grafikon bez nacitanych vlakov cita subory.
     /// </summary>
     /// <param name="group">grafikon</param>
     /// <param name="station">stanica grafikonu</param>
     public StationTimetable StationTimetable(GroupDocument group, DirListItem station)
     {
         ArgumentNullException.ThrowIfNull(group);
-        return group.Timetable is { } timetable
-            ? ToolsCore.Iniss2.Grafikon.StationTimetable.Read(DataDir, group.Group, station, timetable)
-            : ToolsCore.Iniss2.Grafikon.StationTimetable.Read(DataDir, group.Group, station);
+        if (group.Timetable is not { } timetable)
+            return ToolsCore.Iniss2.Grafikon.StationTimetable.Read(DataDir, group.Group, station);
+
+        // subory stanice, ktore sa nedali nacitat, su prazdne ako pri chybajucom subore
+        StationDocument? Document(DirListItem item) => group.Stations.FirstOrDefault(document => document.Station == item);
+        return ToolsCore.Iniss2.Grafikon.StationTimetable.Create(group.Group, [station], timetable,
+            item => Document(item)?.Files?.Mos ?? [],
+            item => Document(item)?.Setup?.Tracks ?? [],
+            item => Document(item)?.Files?.Positions ?? [])[0];
     }
 
     /// <summary>

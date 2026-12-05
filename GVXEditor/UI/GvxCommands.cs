@@ -14,6 +14,9 @@ internal static class GvxCommands
     public static CommandInfo Check => new("Check", Resources.Cmd_Check, Shortcut.CtrlShiftA);
     public static CommandInfo VerifyServer => new("VerifyServer", Resources.Cmd_VerifyServer, Shortcut.None);
     public static CommandInfo Reload => new("Reload", Resources.Cmd_Reload, Shortcut.F5);
+    public static CommandInfo ExportTrains => new("ExportTrains", Resources.Cmd_ExportTrains, Shortcut.None);
+    public static CommandInfo PrintTrains => new("PrintTrains", Resources.Cmd_PrintTrains, Shortcut.None);
+    public static CommandInfo Compare => new("Compare", Resources.Cmd_Compare, Shortcut.None);
 
     public static CommandInfo Undo => new("Undo", Resources.Cmd_Undo, Shortcut.CtrlZ);
     public static CommandInfo Redo => new("Redo", Resources.Cmd_Redo, Shortcut.CtrlY);
@@ -26,6 +29,7 @@ internal static class GvxCommands
 
     public static CommandInfo ViewInstallation => new("ViewInstallation", Resources.Cmd_ViewInstallation, Shortcut.None);
     public static CommandInfo ViewAnalysis => new("ViewAnalysis", Resources.Cmd_ViewAnalysis, Shortcut.None);
+    public static CommandInfo ViewCompare => new("ViewCompare", Resources.Cmd_ViewCompare, Shortcut.None);
     public static CommandInfo ResetLayout => new("ResetLayout", Resources.Cmd_ResetLayout, Shortcut.None);
 
     public static CommandInfo GroupSetup => new("GroupSetup", Resources.Cmd_GroupSetup, Shortcut.None);
@@ -52,8 +56,8 @@ internal static class GvxCommands
     /// Vsetky prikazy hlavneho okna pre nastavenia skratiek (strom ich zoradi podla ponuky okna).
     /// </summary>
     public static IReadOnlyList<CommandInfo> All =>
-        [Open, Save, Check, VerifyServer, Reload, Undo, Redo, AddTrain, EditTrain, CopyTrain, DeleteTrain, RenameNumber, ShiftValidity,
-         ViewInstallation, ViewAnalysis, ResetLayout, GroupSetup, ConstReports, StateDiagram, TabTab, Reports, LogText, Boards, GenerateTexts, NewGroup, AddStation,
+        [Open, Save, Check, VerifyServer, Reload, ExportTrains, PrintTrains, Compare, Undo, Redo, AddTrain, EditTrain, CopyTrain, DeleteTrain, RenameNumber, ShiftValidity,
+         ViewInstallation, ViewAnalysis, ViewCompare, ResetLayout, GroupSetup, ConstReports, StateDiagram, TabTab, Reports, LogText, Boards, GenerateTexts, NewGroup, AddStation,
          AppSettings, InfoApp,
          CheckUpdates, ShowLogs, ReportBug, SuggestFeature];
 }

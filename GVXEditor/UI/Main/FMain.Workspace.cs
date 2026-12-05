@@ -101,6 +101,7 @@ internal partial class FMain
         }
 
         _ctx.Open(workspace);
+        _compareView.Clear();
         AppRegistry.SetUsageOfProject(dataDir);
         AppRegistry.SetLastProject(dataDir);
         SetRecent();

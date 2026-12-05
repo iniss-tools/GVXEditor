@@ -38,6 +38,8 @@ def assembly_type(type_):
         return f'{type_}, ToolsCore, Culture=neutral, PublicKeyToken=null'
     if type_.startswith('GVXEditor.'):
         return f'{type_}, GVXEditor, Culture=neutral, PublicKeyToken=null'
+    if type_.startswith('GVDEditor.'):
+        return f'{type_}, GVDEditor, Culture=neutral, PublicKeyToken=null'
     raise ValueError(type_)
 
 

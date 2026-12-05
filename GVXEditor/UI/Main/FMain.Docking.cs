@@ -41,6 +41,7 @@ internal partial class FMain
         _dock.AddPanel(_analysisPanel, ExDockSide.Bottom);
         _dock.SetZoneSize(ExDockSide.Left, 260);
         _dock.SetZoneSize(ExDockSide.Bottom, 190);
+        AddComparePanel();
         Controls.Add(_dock);
         // pred panelmi ukotvenymi k okraju (zahlavie, panel nastrojov, stavovy riadok), aby vyplnil zvysok okna
         Controls.SetChildIndex(_dock, 0);

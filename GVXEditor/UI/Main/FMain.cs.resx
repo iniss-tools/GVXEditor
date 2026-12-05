@@ -312,6 +312,15 @@
   <data name="tsmimReload.Text" xml:space="preserve">
     <value>O&amp;bnovit</value>
   </data>
+  <data name="tsmimExportTrains.Text" xml:space="preserve">
+    <value>&amp;Vlaky do tabulky...</value>
+  </data>
+  <data name="tsmimPrintTrains.Text" xml:space="preserve">
+    <value>&amp;Tisknout seznam vlaků stanice...</value>
+  </data>
+  <data name="tsmimCompare.Text" xml:space="preserve">
+    <value>&amp;Porovnat grafikony...</value>
+  </data>
   <data name="tsmiEdit.Text" xml:space="preserve">
     <value>Úp&amp;ravy</value>
   </data>
@@ -347,6 +356,9 @@
   </data>
   <data name="tsmimViewAnalysis.Text" xml:space="preserve">
     <value>&amp;Kontrola instalace</value>
+  </data>
+  <data name="tsmimViewCompare.Text" xml:space="preserve">
+    <value>&amp;Porovnání grafikonů</value>
   </data>
   <data name="tsmimResetLayout.Text" xml:space="preserve">
     <value>&amp;Obnovit rozložení okna</value>

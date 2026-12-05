@@ -269,6 +269,7 @@ internal partial class FMain
         tssbRedo.Text = tsmimRedo.Text;
         UpdateCommandStates();
         ScheduleAnalysis();
+        MarkCompareStale();
     }
 
     private static string? First(IReadOnlyList<string>? labels) => labels is { Count: > 0 } ? labels[0] : null;

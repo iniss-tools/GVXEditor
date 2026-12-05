@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using ExControls;
 using GVXEditor.Domain.Editing;
+using GVXEditor.Domain.Exchange;
 using GVXEditor.Domain.Setup;
 using GVXEditor.Domain.Stations;
 using GVXEditor.Domain.Views;
@@ -9,11 +10,16 @@ using GVXEditor.Properties;
 using GVXEditor.UI.Analysis;
 using GVXEditor.UI.Boards;
 using GVXEditor.UI.Code;
+using GVXEditor.UI.Compare;
 using GVXEditor.UI.Controls;
 using GVXEditor.UI.EditTrain;
 using GVXEditor.UI.Main;
 using GVXEditor.UI.Settings;
 using GVXEditor.UI.Setup;
+using ToolsCore.Forms.Compare;
+using ToolsCore.Forms.Print;
+using ToolsCore.Iniss.Comparison;
+using ToolsCore.Iniss2.Grafikon;
 
 namespace GVXEditor.DocScreenshots;
 
@@ -247,6 +253,28 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
                 Field<DataGridView>(main, "dgvTrains").ClearSelection();
             }, dispose: false);
 
+            // porovnanie grafikonov: okno vyberu a panel s vysledkom oproti ulozenemu stavu
+            Shot("porovnanie/zdroj", () =>
+            {
+                var workspace = context.Workspace!;
+                var group = workspace.Groups[0];
+                var stations = group.Group.Items.Select(item => item.Station).Distinct().Select(number => (number, workspace.StationName(number))).ToList();
+                return new FCompareSource(group.Group.Name, [], stations, null, null);
+            });
+            CompareShot(main);
+
+            // tlac zoznamu vlakov stanice Lipovec v ukazkovy piatok
+            Shot("vlaky/tlac-zoznamu", () => PrintTrains(main), form =>
+            {
+                form.WindowState = FormWindowState.Normal;
+                form.Size = new Size(1180, 760);
+                // zoznam stlpcov sa kresli postupne - pockat, kym sa dokresli
+                var start = Environment.TickCount64;
+                Pump.Until(() => Environment.TickCount64 - start > 800);
+                Field<Control>(form, "clbColumns").Refresh();
+                Pump.Events();
+            });
+
             Shot("nastavenia-programu/nastavenia-programu", () => new FAppSettings(context));
 
             // server MCP pre agentov (bez beziaceho servera - stav Vypnuty)
@@ -277,6 +305,89 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
         }
 
         return _count;
+    }
+
+    /// <summary>
+    /// Panel Porovnanie: rychlik 611 v pracovne dni odchadza z Lipovca o 5 minut neskor, osobny vlak 3107 je zruseny
+    /// a prva kolaj Lipovca ma iny sektor - len v pamati ako krok historie, po snimke sa krok vrati.
+    /// </summary>
+    private void CompareShot(FMain main)
+    {
+        var workspace = context.Workspace!;
+        var tree = Field<ExTreeView>(main, "tvData");
+        tree.SelectedNode = tree.Nodes[0];
+        Pump.Events();
+
+        var group = workspace.Groups[0];
+        var trains = group.Timetable!.Trains.ToList();
+        var express = trains.FindIndex(train => train.Variants[0].Stops[0].Number == "611");
+        var variants = trains[express].Variants.ToList();
+        var stops = variants[1].Stops.ToList();
+        stops[1] = stops[1] with { Departure = stops[1].Departure + 5 };
+        variants[1] = variants[1] with { Stops = stops };
+        trains[express] = trains[express] with { Variants = variants };
+        trains.RemoveAt(trains.FindIndex(train => train.Variants[0].Stops[0].Number == "3107"));
+        var setup = group.Stations[0].Setup!;
+        var tracks = setup.Tracks.ToList();
+        tracks[0] = tracks[0] with { Sector = tracks[0].Sector == "A" ? "B" : "A" };
+        var updated = (group with { Timetable = group.Timetable with { Trains = trains } }).WithStationSetup(0, setup with { Tracks = tracks });
+        workspace.Change(0, updated, "docshots");
+        var refresh = typeof(FMain).GetMethod("RefreshView", Any, Type.EmptyTypes)!;
+        refresh.Invoke(main, null);
+        Pump.Events();
+
+        var view = Field<CompareView>(main, "_compareView");
+        var panel = Field<ExDockPanel>(main, "_comparePanel");
+        var dock = Field<ExDockManager>(main, "_dock");
+        // sirsie okno, aby sa do panela vosiel cely panel nastrojov
+        var size = main.Size;
+        Shot("porovnanie/porovnanie", main, form =>
+        {
+            form.Size = new Size(1400, size.Height + 40);
+            Pump.Events();
+            var prepare = typeof(FMain).GetMethod("PrepareCompare", Any)!;
+            dock.ShowPanel(panel);
+            _ = view.CompareAsync(() => (Func<CompareResult>?)prepare.Invoke(main, [new CompareSource(null, null, null, true), group.Group.Name]));
+            Pump.Until(() => view.Comparison.IsCompleted);
+            Pump.Events();
+            if (view.Grid.Rows.Count > 0)
+                view.Grid.CurrentCell = view.Grid.Rows[0].Cells[2];
+            SelectRow(Field<DataGridView>(main, "dgvTrains"), row => row.Cells["cNumbers"].Value as string == "611");
+            SelectRow(Field<DataGridView>(main, "dgvVariants"), row => row.Index == 1);
+        }, dispose: false);
+        main.Size = size;
+
+        workspace.History.Undo();
+        refresh.Invoke(main, null);
+        view.Clear();
+        dock.HidePanel(panel);
+        Pump.Events();
+    }
+
+    // okno tlace zoznamu vlakov ako prikaz Tlacit zoznam vlakov pri stanici Lipovec
+    private FPrintSheet PrintTrains(FMain main)
+    {
+        var tree = Field<ExTreeView>(main, "tvData");
+        tree.SelectedNode = tree.Nodes[0].Nodes[0];
+        Pump.Events();
+        Field<ExDateTimePicker>(main, "dtpDay").Value = DemoInstallation.Day.ToDateTime(TimeOnly.MinValue);
+        Pump.Events();
+
+        var workspace = context.Workspace!;
+        var timetable = Field<StationTimetable>(main, "_timetable");
+        var station = workspace.Groups[0].Stations[0].Station.Station;
+        var request = new SheetPrintRequest
+        {
+            Id = StationListPrint.Id,
+            Title = string.Format(CultureInfo.CurrentCulture, Resources.StationList_Title, workspace.StationName(station)),
+            Subtitle = string.Format(CultureInfo.CurrentCulture, Resources.StationList_Subtitle, timetable.Group.Name),
+            Columns = StationListPrint.Columns,
+            HiddenByDefault = StationListPrint.HiddenByDefault,
+            Layouts = StationListPrint.Layouts,
+            Day = new SheetPrintDay(Resources.StationList_Day, DemoInstallation.Day),
+            Build = (layout, day) => StationListPrint.Build(timetable, workspace.StationName, layout, day)
+        };
+        return new FPrintSheet(request, () => context.Config, () => { });
     }
 
     private FEditTrain EditTrain(string number)

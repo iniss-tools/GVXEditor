@@ -339,6 +339,9 @@
   <data name="Cmd_Check" xml:space="preserve">
     <value>Skontrolovať inštaláciu</value>
   </data>
+  <data name="Cmd_Compare" xml:space="preserve">
+    <value>Porovnať grafikony</value>
+  </data>
   <data name="Cmd_ConstReports" xml:space="preserve">
     <value>Hlásenia obsluhy...</value>
   </data>
@@ -350,6 +353,9 @@
   </data>
   <data name="Cmd_Edit" xml:space="preserve">
     <value>Upraviť vlak...</value>
+  </data>
+  <data name="Cmd_ExportTrains" xml:space="preserve">
+    <value>Vlaky do tabuľky...</value>
   </data>
   <data name="Cmd_GenerateTexts" xml:space="preserve">
     <value>Generovať texty tabúľ...</value>
@@ -368,6 +374,9 @@
   </data>
   <data name="Cmd_Open" xml:space="preserve">
     <value>Otvoriť inštaláciu...</value>
+  </data>
+  <data name="Cmd_PrintTrains" xml:space="preserve">
+    <value>Tlačiť zoznam vlakov stanice...</value>
   </data>
   <data name="Cmd_Redo" xml:space="preserve">
     <value>Znova</value>
@@ -404,6 +413,9 @@
   </data>
   <data name="Cmd_ViewAnalysis" xml:space="preserve">
     <value>Zobraziť panel Kontrola inštalácie</value>
+  </data>
+  <data name="Cmd_ViewCompare" xml:space="preserve">
+    <value>Porovnanie grafikonov</value>
   </data>
   <data name="Cmd_ViewInstallation" xml:space="preserve">
     <value>Zobraziť panel Inštalácia</value>
@@ -503,6 +515,177 @@
   </data>
   <data name="Code_VariantShort" xml:space="preserve">
     <value>krátke hlásenie</value>
+  </data>
+  <data name="Compare_Additions" xml:space="preserve">
+    <value>Dodatky</value>
+  </data>
+  <data name="Compare_Address" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="Compare_AltTrackText" xml:space="preserve">
+    <value>Tabuľa: náhradný text</value>
+  </data>
+  <data name="Compare_AreaBoard" xml:space="preserve">
+    <value>Tabuľa</value>
+  </data>
+  <data name="Compare_AreaCatalog" xml:space="preserve">
+    <value>Predloha tabule</value>
+  </data>
+  <data name="Compare_AreaConstReport" xml:space="preserve">
+    <value>Hlásenie obsluhy</value>
+  </data>
+  <data name="Compare_AreaDefaultStations" xml:space="preserve">
+    <value>Predvolené stanice hlásenia</value>
+  </data>
+  <data name="Compare_AreaLogText" xml:space="preserve">
+    <value>Skript hlásení</value>
+  </data>
+  <data name="Compare_AreaReportKey" xml:space="preserve">
+    <value>Typ hlásenia</value>
+  </data>
+  <data name="Compare_AreaStateDiagram" xml:space="preserve">
+    <value>Stavový diagram</value>
+  </data>
+  <data name="Compare_AreaStationName" xml:space="preserve">
+    <value>Názov stanice</value>
+  </data>
+  <data name="Compare_AreaTabTab" xml:space="preserve">
+    <value>TabTab</value>
+  </data>
+  <data name="Compare_AreaTrack" xml:space="preserve">
+    <value>Koľaj</value>
+  </data>
+  <data name="Compare_AreaTrain" xml:space="preserve">
+    <value>Vlak</value>
+  </data>
+  <data name="Compare_BoardText" xml:space="preserve">
+    <value>Text {0}</value>
+  </data>
+  <data name="Compare_Categories" xml:space="preserve">
+    <value>Kategórie vlakov</value>
+  </data>
+  <data name="Compare_Class" xml:space="preserve">
+    <value>Zariadenie</value>
+  </data>
+  <data name="Compare_Code" xml:space="preserve">
+    <value>Kód</value>
+  </data>
+  <data name="Compare_CodeChanged" xml:space="preserve">
+    <value>{0} riadkov, zmenený obsah</value>
+  </data>
+  <data name="Compare_CodeLines" xml:space="preserve">
+    <value>{0} riadkov</value>
+  </data>
+  <data name="Compare_Columns" xml:space="preserve">
+    <value>Stĺpce</value>
+  </data>
+  <data name="Compare_Compositions" xml:space="preserve">
+    <value>Radenie</value>
+  </data>
+  <data name="Compare_Description" xml:space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="Compare_FlagAlterTran" xml:space="preserve">
+    <value>ALTERTRAN</value>
+  </data>
+  <data name="Compare_FlagCommon" xml:space="preserve">
+    <value>nie je koľaj</value>
+  </data>
+  <data name="Compare_FlagNoAudio" xml:space="preserve">
+    <value>bez hlásenia</value>
+  </data>
+  <data name="Compare_Flags" xml:space="preserve">
+    <value>Príznaky</value>
+  </data>
+  <data name="Compare_FlagSeparator" xml:space="preserve">
+    <value>oddeľovač</value>
+  </data>
+  <data name="Compare_Folder" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Compare_FontBank" xml:space="preserve">
+    <value>Banka písma</value>
+  </data>
+  <data name="Compare_Function" xml:space="preserve">
+    <value>Vzor</value>
+  </data>
+  <data name="Compare_Graphs" xml:space="preserve">
+    <value>Grafy</value>
+  </data>
+  <data name="Compare_GroupMissing" xml:space="preserve">
+    <value>V inštalácii {0} nie je grafikon {1}.</value>
+  </data>
+  <data name="Compare_Letter" xml:space="preserve">
+    <value>Písmeno</value>
+  </data>
+  <data name="Compare_Line" xml:space="preserve">
+    <value>Linka</value>
+  </data>
+  <data name="Compare_Name" xml:space="preserve">
+    <value>Názov</value>
+  </data>
+  <data name="Compare_NoGroup" xml:space="preserve">
+    <value>Vyberte grafikon, s ktorým sa má porovnať.</value>
+  </data>
+  <data name="Compare_NoNumber" xml:space="preserve">
+    <value>(bez čísla)</value>
+  </data>
+  <data name="Compare_NotInstallation" xml:space="preserve">
+    <value>V priečinku {0} nie je inštalácia INISS2.</value>
+  </data>
+  <data name="Compare_Open" xml:space="preserve">
+    <value>{0} (otvorený)</value>
+  </data>
+  <data name="Compare_Parts" xml:space="preserve">
+    <value>Časti</value>
+  </data>
+  <data name="Compare_Period" xml:space="preserve">
+    <value>Obdobie</value>
+  </data>
+  <data name="Compare_PlatformSound" xml:space="preserve">
+    <value>Zvuk nástupišťa</value>
+  </data>
+  <data name="Compare_PlatformText" xml:space="preserve">
+    <value>Tabuľa: nástupište</value>
+  </data>
+  <data name="Compare_PlatformTrackText" xml:space="preserve">
+    <value>Tabuľa: nástupište a koľaj</value>
+  </data>
+  <data name="Compare_Route" xml:space="preserve">
+    <value>Trasa</value>
+  </data>
+  <data name="Compare_Saved" xml:space="preserve">
+    <value>{0} (uložený)</value>
+  </data>
+  <data name="Compare_Sector" xml:space="preserve">
+    <value>Sektor</value>
+  </data>
+  <data name="Compare_SectorSound" xml:space="preserve">
+    <value>Zvuk sektora</value>
+  </data>
+  <data name="Compare_SectorText" xml:space="preserve">
+    <value>Tabuľa: sektor</value>
+  </data>
+  <data name="Compare_SelectFolder" xml:space="preserve">
+    <value>Vyberte priečinok inej inštalácie INISS2, jej servera alebo dát.</value>
+  </data>
+  <data name="Compare_Stations" xml:space="preserve">
+    <value>Stanice</value>
+  </data>
+  <data name="Compare_StationScope" xml:space="preserve">
+    <value>{0}, stanica {1}</value>
+  </data>
+  <data name="Compare_TrackSound" xml:space="preserve">
+    <value>Zvuk koľaje</value>
+  </data>
+  <data name="Compare_TrackText" xml:space="preserve">
+    <value>Tabuľa: koľaj</value>
+  </data>
+  <data name="Compare_VariantPrefix" xml:space="preserve">
+    <value>Varianta {0}: </value>
+  </data>
+  <data name="Compare_WholeGrafikon" xml:space="preserve">
+    <value>(celý grafikon)</value>
   </data>
   <data name="ConstReports_Errors" xml:space="preserve">
     <value>Hlásenia obsluhy majú chyby, opravte ich pred potvrdením.</value>
@@ -980,6 +1163,9 @@ Prepísať ich zmenami z GVXEditora? Pri Nie ostanú bez zmeny.</value>
   </data>
   <data name="Panel_Analysis" xml:space="preserve">
     <value>Kontrola inštalácie</value>
+  </data>
+  <data name="Panel_Compare" xml:space="preserve">
+    <value>Porovnanie</value>
   </data>
   <data name="Panel_Installation" xml:space="preserve">
     <value>Inštalácia</value>
@@ -1482,6 +1668,84 @@ Prepísať ich zmenami z GVXEditora? Pri Nie ostanú bez zmeny.</value>
   <data name="Reports_Where" xml:space="preserve">
     <value>Hlásenie {0}</value>
   </data>
+  <data name="RouteTable_Arrival" xml:space="preserve">
+    <value>Príchod</value>
+  </data>
+  <data name="RouteTable_ArrivalDay" xml:space="preserve">
+    <value>Deň príchodu</value>
+  </data>
+  <data name="RouteTable_Days" xml:space="preserve">
+    <value>Dni jazdy</value>
+  </data>
+  <data name="RouteTable_Departure" xml:space="preserve">
+    <value>Odchod</value>
+  </data>
+  <data name="RouteTable_DepartureDay" xml:space="preserve">
+    <value>Deň odchodu</value>
+  </data>
+  <data name="RouteTable_DisplayNumber" xml:space="preserve">
+    <value>Hlásené číslo</value>
+  </data>
+  <data name="RouteTable_FileName" xml:space="preserve">
+    <value>Vlaky {0}</value>
+  </data>
+  <data name="RouteTable_Languages" xml:space="preserve">
+    <value>Jazyky</value>
+  </data>
+  <data name="RouteTable_Line" xml:space="preserve">
+    <value>Linka IDS</value>
+  </data>
+  <data name="RouteTable_Name" xml:space="preserve">
+    <value>Názov vlaku</value>
+  </data>
+  <data name="RouteTable_Note" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="RouteTable_Number" xml:space="preserve">
+    <value>Číslo vlaku</value>
+  </data>
+  <data name="RouteTable_Operator" xml:space="preserve">
+    <value>Dopravca</value>
+  </data>
+  <data name="RouteTable_ReplacementLine" xml:space="preserve">
+    <value>Linka NAD</value>
+  </data>
+  <data name="RouteTable_SheetName" xml:space="preserve">
+    <value>Vlaky</value>
+  </data>
+  <data name="RouteTable_Station" xml:space="preserve">
+    <value>Stanica</value>
+  </data>
+  <data name="RouteTable_StationFileName" xml:space="preserve">
+    <value>Vlaky {0} {1}</value>
+  </data>
+  <data name="RouteTable_StationName" xml:space="preserve">
+    <value>Názov stanice</value>
+  </data>
+  <data name="RouteTable_StopFlags" xml:space="preserve">
+    <value>Príznaky bodu</value>
+  </data>
+  <data name="RouteTable_Track" xml:space="preserve">
+    <value>Koľaj</value>
+  </data>
+  <data name="RouteTable_Train" xml:space="preserve">
+    <value>Vlak</value>
+  </data>
+  <data name="RouteTable_Type" xml:space="preserve">
+    <value>Druh</value>
+  </data>
+  <data name="RouteTable_ValidFrom" xml:space="preserve">
+    <value>Platnosť od</value>
+  </data>
+  <data name="RouteTable_ValidTo" xml:space="preserve">
+    <value>Platnosť do</value>
+  </data>
+  <data name="RouteTable_Variant" xml:space="preserve">
+    <value>Varianta</value>
+  </data>
+  <data name="RouteTable_VariantFlags" xml:space="preserve">
+    <value>Príznaky varianty</value>
+  </data>
   <data name="Rule_BadStation" xml:space="preserve">
     <value>Varianta {0}, bod {1}: číslo stanice {2} nie je platné.</value>
   </data>
@@ -1682,6 +1946,36 @@ Prepísať ich zmenami z GVXEditora? Pri Nie ostanú bez zmeny.</value>
   </data>
   <data name="Severity_Warning" xml:space="preserve">
     <value>Upozornenie</value>
+  </data>
+  <data name="StationList_Arrivals" xml:space="preserve">
+    <value>Príchody</value>
+  </data>
+  <data name="StationList_Day" xml:space="preserve">
+    <value>Len vlaky v deň</value>
+  </data>
+  <data name="StationList_Departures" xml:space="preserve">
+    <value>Odchody</value>
+  </data>
+  <data name="StationList_From" xml:space="preserve">
+    <value>Zo stanice</value>
+  </data>
+  <data name="StationList_LayoutAll" xml:space="preserve">
+    <value>Všetky vlaky</value>
+  </data>
+  <data name="StationList_LayoutArrivalsDepartures" xml:space="preserve">
+    <value>Príchody a odchody</value>
+  </data>
+  <data name="StationList_Number" xml:space="preserve">
+    <value>Číslo</value>
+  </data>
+  <data name="StationList_Subtitle" xml:space="preserve">
+    <value>Grafikon {0}</value>
+  </data>
+  <data name="StationList_Title" xml:space="preserve">
+    <value>Zoznam vlakov – {0}</value>
+  </data>
+  <data name="StationList_To" xml:space="preserve">
+    <value>Do stanice</value>
   </data>
   <data name="Status_Calls" xml:space="preserve">
     <value>Vlaky v stanici: {0}</value>
