@@ -240,7 +240,7 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
                 Field<DataGridView>(form, "dgvPreview").ClearSelection();
             });
 
-            // panel Kontrola instalacie v hlavnom okne (prikaz Skontrolovat instalaciu)
+            // panel Problemy v hlavnom okne (prikaz Skontrolovat instalaciu)
             Shot("kontrola/kontrola-instalacie", main, _ =>
             {
                 var tree = Field<ExTreeView>(main, "tvData");

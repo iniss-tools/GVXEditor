@@ -116,7 +116,7 @@ group_menu = menu('tsmiGroup', ('&Grafikon', '&Grafikon'), children=[
 # panely okna (ExDockManager vytvara FMain.Docking.cs)
 view_menu = menu('tsmiView', ('&Zobraziť', '&Zobrazit'), children=[
     menu('tsmimViewInstallation', ('&Inštalácia', '&Instalace'), 'folder'),
-    menu('tsmimViewAnalysis', ('&Kontrola inštalácie', '&Kontrola instalace'), 'document-search'),
+    menu('tsmimViewAnalysis', ('P&roblémy', 'P&roblémy'), 'document-search'),
     menu('tsmimViewCompare', ('&Porovnanie grafikonov', '&Porovnání grafikonů'), 'compare'),
     sep('tssView1'),
     menu('tsmimResetLayout', ('&Obnoviť rozloženie okna', '&Obnovit rozložení okna')),

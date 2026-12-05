@@ -94,7 +94,7 @@ internal sealed class ProblemList : ExListBox
     }
 
     /// <summary>
-    /// Stavova ikona zavaznosti z banky ikon (aj panel Kontrola instalacie).
+    /// Stavova ikona zavaznosti z banky ikon (aj panel Problemy).
     /// </summary>
     public static string IconName(FindingSeverity severity) => severity switch
     {

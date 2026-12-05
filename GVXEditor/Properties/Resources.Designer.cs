@@ -938,7 +938,7 @@ namespace GVXEditor.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Zobraziť panel Kontrola inštalácie.
+        ///   Looks up a localized string similar to Zobraziť panel Problémy.
         /// </summary>
         internal static string Cmd_ViewAnalysis {
             get {
@@ -3179,7 +3179,7 @@ namespace GVXEditor.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Kontrola inštalácie.
+        ///   Looks up a localized string similar to Problémy.
         /// </summary>
         internal static string Panel_Analysis {
             get {

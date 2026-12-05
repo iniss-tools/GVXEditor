@@ -8,7 +8,7 @@ using ToolsCore.Icons;
 namespace GVXEditor.UI.Analysis;
 
 /// <summary>
-/// Panel Kontrola instalacie v hlavnom okne (ako Zoznam chyb vo Visual Studiu): zistenia aktualneho stavu vratane
+/// Panel Problemy (kontrola instalacie) v hlavnom okne (ako Zoznam chyb vo Visual Studiu): zistenia aktualneho stavu vratane
 /// neulozenych zmien, filtre zavaznosti s poctom, opakovanie kontroly a overenie kodom servera. Dvojklik alebo Enter
 /// prejde na grafikon a vlak zistenia. Po zmene instalacie hlavne okno kontrolu zopakuje (<see cref="ScheduleRefresh" />).
 /// </summary>

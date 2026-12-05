@@ -412,7 +412,7 @@
     <value>Ověřit kódem serveru</value>
   </data>
   <data name="Cmd_ViewAnalysis" xml:space="preserve">
-    <value>Zobrazit panel Kontrola instalace</value>
+    <value>Zobrazit panel Problémy</value>
   </data>
   <data name="Cmd_ViewCompare" xml:space="preserve">
     <value>Porovnání grafikonů</value>
@@ -1162,7 +1162,7 @@ Přepsat je změnami z GVXEditoru? Při Ne zůstanou beze změny.</value>
     <value>Koleje</value>
   </data>
   <data name="Panel_Analysis" xml:space="preserve">
-    <value>Kontrola instalace</value>
+    <value>Problémy</value>
   </data>
   <data name="Panel_Compare" xml:space="preserve">
     <value>Porovnání</value>

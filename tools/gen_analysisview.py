@@ -1,4 +1,4 @@
-"""Panel Kontrola instalacie (zoznam zisteni v hlavnom okne): UI/Analysis/AnalysisView.Designer.cs, .resx, .cs.resx.
+"""Panel Problemy (zoznam zisteni v hlavnom okne): UI/Analysis/AnalysisView.Designer.cs, .resx, .cs.resx.
 Navrh pri Segoe UI 9 (7x15).
 
 Panel vznikol tymto skriptom; kym sa Designer.cs neupravi rucne, mozno ho znova vygenerovat.

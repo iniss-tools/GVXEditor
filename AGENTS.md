@@ -105,7 +105,7 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   (`DateLimit.Loc = Cz` v `Program`) bez ohľadu na jazyk UI. Sviatky vždy české.
 - Hlavné okno má ukotviteľné panely ExControls `ExDockManager` (`UI/Main/FMain.Docking.cs`, spoločné časti
   `ToolsCore.Tools.AppDock`): návrh okna má strom `tvData` a dokument `pDocument` vedľa seba, za behu idú do panela
-  Inštalácia a do `Document`; panel Kontrola inštalácie je `UI/Analysis/AnalysisView` (filtre závažnosti, kontrola po
+  Inštalácia a do `Document`; panel Problémy (kontrola inštalácie) je `UI/Analysis/AnalysisView` (filtre závažnosti, kontrola po
   zmene s oneskorením cez `UpdateDirtyState`, skrytý panel až po zobrazení, výsledok overenia kódom servera platí do
   ďalšej zmeny). Kľúče panelov `Installation`/`Analysis`/`Compare` sú v uloženom rozložení (`ConfigBase.DockLayout`, ukladá sa
   pri zatvorení okna) – nemeniť; panely sa pridávajú pred `ApplyThemeAndFonts`, rozloženie sa obnoví až po ňom.
@@ -120,7 +120,7 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   a kód (kód len počtom riadkov), `GrafikonComparer` ich porovná. Zdroj je uložený stav `Iniss2Workspace.SavedState`, iný
   grafikon inštalácie alebo iná inštalácia (`Iniss2Workspace.Load` na pozadí). Dvojklik: `TrainTarget` (vlak podľa
   odkazu, poradie sa mohlo posunúť) otvorí Upraviť vlak, `SettingsTarget` okno nastavenia so stanicou. Panel je v skupine
-  s Kontrolou inštalácie, zastará len pri zmene `History.Current` alebo `SavedState` (`MarkCompareStale`
+  s panelom Problémy, zastará len pri zmene `History.Current` alebo `SavedState` (`MarkCompareStale`
   z `UpdateDirtyState`) a vyprázdni sa po otvorení inštalácie.
 - Príkazy hlavného okna cez katalóg `UI/GvxCommands` (ID = názov prvku skratky v config.xml, nemeniť; zoznam stráži
   `GvxCommandsTests`). Úplnosť prekladu SK/CZ stráži `LocalizationTests`.
@@ -130,7 +130,7 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   zatvára.
 - Okná vznikajú generátorom `tools/formgen.py` (strom prvkov → Designer.cs, `.resx`, `.cs.resx`; `components` pre
   `ContextMenuStrip`, stĺpec `combo`): `tools/gen_fmain.py`, `gen_fedittrain.py`, `gen_fshift.py`, `gen_frename.py`,
-  `gen_analysisview.py` (panel Kontrola inštalácie, UserControl), `gen_fsetup.py` (Nastavenie grafikonu, pomocné funkcie
+  `gen_analysisview.py` (panel Problémy, UserControl), `gen_fsetup.py` (Nastavenie grafikonu, pomocné funkcie
   zoznamov používa aj `gen_fconstreports.py`),
   `gen_fstructure.py` (Nový grafikon, Pridať stanicu), `gen_fcode.py` (Stavový diagram, Tabuľky TabTab, Skript hlásení), `gen_freports.py` (Hlásenia, pomocné funkcie z `gen_fcode.py`),
   `gen_fboards.py` (Tabule, pomocné funkcie berie z `gen_fcode.py`), `gen_fcomparesource.py` (Porovnať grafikony); `formgen.py`
