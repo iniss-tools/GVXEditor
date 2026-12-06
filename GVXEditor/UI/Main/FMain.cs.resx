@@ -309,6 +309,9 @@
   <data name="tsmimReload.Text" xml:space="preserve">
     <value>O&amp;bnovit</value>
   </data>
+  <data name="tsmimImportTrains.Text" xml:space="preserve">
+    <value>Vlaky &amp;z tabulky...</value>
+  </data>
   <data name="tsmimExportTrains.Text" xml:space="preserve">
     <value>&amp;Vlaky do tabulky...</value>
   </data>

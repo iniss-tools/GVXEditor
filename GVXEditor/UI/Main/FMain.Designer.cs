@@ -117,6 +117,7 @@
             this.tsmimVerifyServer = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimReload = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tssFile2 = new System.Windows.Forms.ToolStripSeparator();
+            this.tsmimImportTrains = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimExportTrains = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimPrintTrains = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimCompare = new ToolsCore.Icons.IconToolStripMenuItem();
@@ -610,6 +611,7 @@
             this.tsmimVerifyServer,
             this.tsmimReload,
             this.tssFile2,
+            this.tsmimImportTrains,
             this.tsmimExportTrains,
             this.tsmimPrintTrains,
             this.tsmimCompare});
@@ -655,6 +657,12 @@
             // 
             resources.ApplyResources(this.tssFile2, "tssFile2");
             this.tssFile2.Name = "tssFile2";
+            // 
+            // tsmimImportTrains
+            // 
+            resources.ApplyResources(this.tsmimImportTrains, "tsmimImportTrains");
+            this.tsmimImportTrains.IconName = "import";
+            this.tsmimImportTrains.Name = "tsmimImportTrains";
             // 
             // tsmimExportTrains
             // 
@@ -1470,6 +1478,7 @@
         private ToolsCore.Icons.IconToolStripMenuItem tsmimVerifyServer;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimReload;
         private System.Windows.Forms.ToolStripSeparator tssFile2;
+        private ToolsCore.Icons.IconToolStripMenuItem tsmimImportTrains;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimExportTrains;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimPrintTrains;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimCompare;

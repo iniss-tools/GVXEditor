@@ -351,6 +351,9 @@
   <data name="Cmd_GroupSetup" xml:space="preserve">
     <value>Nastavení grafikonu...</value>
   </data>
+  <data name="Cmd_ImportTrains" xml:space="preserve">
+    <value>Vlaky z tabulky...</value>
+  </data>
   <data name="Cmd_LogText" xml:space="preserve">
     <value>Skript hlášení...</value>
   </data>
@@ -951,6 +954,9 @@
   <data name="History_GroupSetup" xml:space="preserve">
     <value>nastavení grafikonu {0}</value>
   </data>
+  <data name="History_Import" xml:space="preserve">
+    <value>import vlaků z tabulky ({0})</value>
+  </data>
   <data name="History_LogText" xml:space="preserve">
     <value>skript hlášení</value>
   </data>
@@ -980,6 +986,108 @@
   </data>
   <data name="History_UndoItem" xml:space="preserve">
     <value>Zpět: {0}</value>
+  </data>
+  <data name="Import_AmbiguousStation" xml:space="preserve">
+    <value>Název „{0}“ má více stanic ({1}), zadejte číslo stanice.</value>
+  </data>
+  <data name="Import_BadDate" xml:space="preserve">
+    <value>{0} „{1}“ není datum, zadejte ho například jako 15.12.2030.</value>
+  </data>
+  <data name="Import_BadDay" xml:space="preserve">
+    <value>{0} „{1}“ není počet dní.</value>
+  </data>
+  <data name="Import_BadFlag" xml:space="preserve">
+    <value>{0}: příznak „{1}“ neexistuje, použijte {2}.</value>
+  </data>
+  <data name="Import_BadLanguages" xml:space="preserve">
+    <value>{0} „{1}“ nemá tvar jazyků, například cz,en nebo cz [jede v 6]; cz,en.</value>
+  </data>
+  <data name="Import_BadStation" xml:space="preserve">
+    <value>{0} „{1}“ není číslo stanice.</value>
+  </data>
+  <data name="Import_BadTime" xml:space="preserve">
+    <value>{0} „{1}“ není čas, zadejte ho například jako 8:15.</value>
+  </data>
+  <data name="Import_BadTrack" xml:space="preserve">
+    <value>{0} „{1}“ nemá tvar kolejí, například 2, 2 / 3 nebo 2 [jede v 6]; 1.</value>
+  </data>
+  <data name="Import_BadVariant" xml:space="preserve">
+    <value>{0} „{1}“ není číslo varianty.</value>
+  </data>
+  <data name="Import_ClipboardEmpty" xml:space="preserve">
+    <value>Schránka neobsahuje text. Zkopírujte buňky v Excelu nebo text CSV.</value>
+  </data>
+  <data name="Import_ColumnNone" xml:space="preserve">
+    <value>Neimportovat</value>
+  </data>
+  <data name="Import_ConfirmReplace" xml:space="preserve">
+    <value>Grafikon {0} bude mít jen vlaky z tabulky. Vlaky, které tabulka nemá ({1}), se smažou. Pokračovat?</value>
+  </data>
+  <data name="Import_Conflict" xml:space="preserve">
+    <value>{0} „{1}“ se liší od „{2}“ v řádku {3}, údaj platí pro celou variantu.</value>
+  </data>
+  <data name="Import_Empty" xml:space="preserve">
+    <value>Načtěte tabulku ze schránky, ze souboru CSV nebo ze sešitu Excelu.</value>
+  </data>
+  <data name="Import_Errors" xml:space="preserve">
+    <value>Tabulka má chyby, opravte je před importem.</value>
+  </data>
+  <data name="Import_LoadFailed" xml:space="preserve">
+    <value>Tabulku {0} se nepodařilo načíst: {1}</value>
+  </data>
+  <data name="Import_MissingColumns" xml:space="preserve">
+    <value>Tabulka nemá sloupec {0}. Vyberte ho kliknutím na záhlaví sloupce.</value>
+  </data>
+  <data name="Import_NoChange" xml:space="preserve">
+    <value>Tabulka nic nemění, vlaky i záznamy stanic jsou stejné jako v grafikonu.</value>
+  </data>
+  <data name="Import_NoRows" xml:space="preserve">
+    <value>Tabulka nemá řádky s údaji.</value>
+  </data>
+  <data name="Import_NoStation" xml:space="preserve">
+    <value>Řádek nemá stanici, zadejte její číslo nebo název.</value>
+  </data>
+  <data name="Import_NoTrain" xml:space="preserve">
+    <value>{0} je prázdný a nad řádkem není vlak, ke kterému by patřil.</value>
+  </data>
+  <data name="Import_RecordConflict" xml:space="preserve">
+    <value>{0} pro číslo {1} ve stanici {2} se liší od řádku {3}, záznamy čísla jsou ve stanici společné.</value>
+  </data>
+  <data name="Import_RecordNoFiles" xml:space="preserve">
+    <value>{0} se vynechá, soubory stanice {1} se nepodařilo načíst.</value>
+  </data>
+  <data name="Import_RecordOutside" xml:space="preserve">
+    <value>{0} se vynechá, stanice {1} není v grafikonu nebo jí vlak projíždí.</value>
+  </data>
+  <data name="Import_RecordValidity" xml:space="preserve">
+    <value>{0}: server poznámku {1} v období vlaku nerozvine a záznam nebude platit.</value>
+  </data>
+  <data name="Import_Row" xml:space="preserve">
+    <value>Řádek {0}: {1}</value>
+  </data>
+  <data name="Import_RowTrain" xml:space="preserve">
+    <value>Řádek {0}, vlak {1}: {2}</value>
+  </data>
+  <data name="Import_Summary" xml:space="preserve">
+    <value>Vlaky v tabulce: {0}. Nové {1}, nahrazené {2}, beze změny {3}.</value>
+  </data>
+  <data name="Import_SummaryErrors" xml:space="preserve">
+    <value>Tabulka má chyby ({0}). Opravte buňky nebo typy sloupců.</value>
+  </data>
+  <data name="Import_SummaryRemoved" xml:space="preserve">
+    <value>Vlaky v tabulce: {0}. Nové {1}, nahrazené {2}, beze změny {3}, smazané {4}.</value>
+  </data>
+  <data name="Import_UnknownLanguage" xml:space="preserve">
+    <value>Jazyk {0} banka zvuků nemá.</value>
+  </data>
+  <data name="Import_UnknownStation" xml:space="preserve">
+    <value>Stanice „{0}“ není v názvech stanic grafikonů, zadejte její číslo.</value>
+  </data>
+  <data name="Import_UnknownTrack" xml:space="preserve">
+    <value>Kolej {0} stanice {1} nemá.</value>
+  </data>
+  <data name="Import_UnknownType" xml:space="preserve">
+    <value>Druh {0} není mezi druhy vlaků instalace.</value>
   </data>
   <data name="Key_Choice" xml:space="preserve">
     <value>{0}: {1}</value>

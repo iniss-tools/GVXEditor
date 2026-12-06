@@ -74,6 +74,7 @@ file_menu = menu('tsmiFile', ('&Súbor', '&Soubor'), children=[
     menu('tsmimVerifyServer', ('Overiť &kódom servera', 'Ověřit &kódem serveru'), 'document-checkmark'),
     menu('tsmimReload', ('O&bnoviť', 'O&bnovit'), 'arrow-reset'),
     sep('tssFile2'),
+    menu('tsmimImportTrains', ('Vlaky &z tabuľky...', 'Vlaky &z tabulky...'), 'import'),
     menu('tsmimExportTrains', ('&Vlaky do tabuľky...', '&Vlaky do tabulky...'), 'document-table'),
     menu('tsmimPrintTrains', ('&Tlačiť zoznam vlakov stanice...', '&Tisknout seznam vlaků stanice...'), 'print'),
     menu('tsmimCompare', ('&Porovnať grafikony...', '&Porovnat grafikony...'), 'compare'),

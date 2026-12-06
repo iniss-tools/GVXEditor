@@ -3,6 +3,7 @@ using System.Reflection;
 using ExControls;
 using GVXEditor.Domain.Editing;
 using GVXEditor.Domain.Exchange;
+using GVXEditor.Domain.Exchange.Import;
 using GVXEditor.Domain.Setup;
 using GVXEditor.Domain.Stations;
 using GVXEditor.Domain.Views;
@@ -13,6 +14,7 @@ using GVXEditor.UI.Code;
 using GVXEditor.UI.Compare;
 using GVXEditor.UI.Controls;
 using GVXEditor.UI.EditTrain;
+using GVXEditor.UI.Exchange;
 using GVXEditor.UI.Main;
 using GVXEditor.UI.Settings;
 using GVXEditor.UI.Setup;
@@ -275,6 +277,16 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
                 Pump.Events();
             });
 
+            // vlaky z tabulky: dva nove osobne vlaky, kolaj, ktoru stanica nema, je upozornenie
+            Shot("vlaky/import-z-tabulky", ImportTrains, form =>
+            {
+                form.Size = new Size(1100, 640);
+                // tabulka az v otvorenom okne ako pri vlozeni zo schranky
+                ((FImportTrains)form).LoadText(ImportTable());
+                Pump.Events();
+                Field<DataGridView>(form, "dgvData").ClearSelection();
+            });
+
             Shot("nastavenia-programu/nastavenia-programu", () => new FAppSettings(context));
 
             // server MCP pre agentov (bez beziaceho servera - stav Vypnuty)
@@ -404,6 +416,34 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
     {
         var workspace = context.Workspace!;
         return new FSetup(workspace.Groups[0], workspace.StationName, station, workspace.Bank);
+    }
+
+    private FImportTrains ImportTrains()
+    {
+        var workspace = context.Workspace!;
+        var group = workspace.Groups[0];
+        var importContext = ImportContext.Of(group, workspace.StationNames, workspace.TrainTypes, [.. workspace.Bank.Languages.Select(language => language.Key)],
+            ImportPeriod.Default(group.Timetable!.Trains[0], DemoInstallation.Day));
+        return new FImportTrains(group, importContext);
+    }
+
+    // dva nove osobne vlaky; kolaj 5 v Hornej Lehote je upozornenie
+    private static string ImportTable()
+    {
+        string[] columns = [ImportColumns.Train, ImportColumns.Variant, ImportColumns.Days, ImportColumns.StationName, ImportColumns.Arrival,
+            ImportColumns.Departure, ImportColumns.Type, ImportColumns.Track];
+        string[][] rows =
+        [
+            ["3111", "1", "", "Javorina", "", "16:10", "Os", ""],
+            ["", "", "", "Lipovec", "16:28", "16:30", "", "2"],
+            ["", "", "", "Brezová", "16:38", "16:39", "", ""],
+            ["", "", "", "Horná Lehota", "16:50", "", "", "5"],
+            ["3112", "1", "jede v X", "Horná Lehota", "", "17:05", "Os", "1"],
+            ["", "", "", "Brezová", "17:16", "17:17", "", ""],
+            ["", "", "", "Lipovec", "17:25", "17:27", "", "1"],
+            ["", "", "", "Javorina", "17:45", "", "", ""]
+        ];
+        return string.Join(Environment.NewLine, [string.Join(";", columns.Select(ImportColumns.NameOf)), .. rows.Select(row => string.Join(";", row))]);
     }
 
     private FRenameNumber RenameNumber(string number)

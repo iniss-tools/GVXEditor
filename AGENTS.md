@@ -35,8 +35,8 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   `BoardsEdit` s `Drafts/`, hodnoty výčtov servera `BoardValues`, okolie pre pravidlá `BoardContext` (linky, koľaje,
   TabTab, písma ELEN, prvý grafikon stanice); `Rules/` – kontrola vlaku `TrainRules`, záznamov `RecordRules`,
   nastavenia `SetupRules`, kódu `CodeRules` a tabúľ `BoardRules`; `Analysis/` – kontrola inštalácie
-  `InstallationChecks`; `Exchange/` – export a tlač; `Comparison/` – porovnanie), `Config/`,
-  `UI/{Main,EditTrain,Setup,Code,Boards,Analysis,Compare,Settings}`; `EditorContext` a `Program`
+  `InstallationChecks`; `Exchange/` – export, import (`Exchange/Import`) a tlač; `Comparison/` – porovnanie), `Config/`,
+  `UI/{Main,EditTrain,Setup,Code,Boards,Analysis,Compare,Exchange,Settings}`; `EditorContext` a `Program`
   v koreni (composition root bez statického prístupu k dátam).
 - Stav inštalácie je nemenný `WorkspaceState` (zoznam `GroupDocument`: `GvFile`, súbory staníc, nastavenie, kód a tabule staníc,
   nastavenie grafikonu, spoločné TabTab, výluky, odklony; hlásenia obsluhy `ConstReports` a text `LogText` pre celú
@@ -111,11 +111,20 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   a po návrate do programu – `WndProc`, `AppActivation`, `RefreshIfChanged`; skrytý panel až po zobrazení, výsledok
   overenia kódom servera platí do ďalšej zmeny, príkaz Skontrolovať inštaláciu je zrušený). Kľúče panelov `Installation`/`Analysis`/`Compare` sú v uloženom rozložení (`ConfigBase.DockLayout`, ukladá sa
   pri zatvorení okna) – nemeniť; panely sa pridávajú pred `ApplyThemeAndFonts`, rozloženie sa obnoví až po ňom.
-- Export, tlač a porovnanie (partial `FMain.Export`/`FMain.Compare`; spoločné časti ToolsCore `Sheets`, `Comparison`,
+- Export, import, tlač a porovnanie (partial `FMain.Export`/`FMain.Compare`; spoločné časti ToolsCore `Sheets`, `Comparison`,
   `Forms/Print`, `Forms/Compare`): tabuľka vlakov `Exchange/RouteTable` po bodoch trasy (riadok = bod trasy varianty,
-  údaje vlaku a varianty v každom riadku, hodnoty ako v súbore – tvar budúceho importu z tabuľky; koľaj a jazyky zo súborov
-  staníc podľa čísla pri odchode, bez záznamov upravených na deň), pri stanici vlaky, ktoré v deň pohľadu Stanica na deň
-  idú (`RouteTable.TrainsOn`), vždy celé; tlač zoznamu stanice `StationListPrint` (s dňom ako `StationTimetable.On`, bez
+  údaje vlaku a varianty v každom riadku, hodnoty ako v súbore; stĺpec Vlak `TrainKeys` – ďalší vlak s rovnakým číslom
+  `964 (2)`; koľaj a jazyky zo súborov staníc podľa čísla pri odchode v každom bode stanice grafikonu bez prejazdu – aj bez
+  `Z` v súbore, lebo import ho dopočíta –, bez záznamov upravených na deň), pri stanici vlaky, ktoré v deň pohľadu Stanica
+  na deň idú (`RouteTable.TrainsOn`), vždy celé. Import z tabuľky (`Exchange/Import`, okno `UI/Exchange/FImportTrains`,
+  generátor `tools/gen_fimporttrains.py`): `RouteTableReader` – stĺpce `ImportColumns` (kľúč, SK/CZ hlavička), vlak = riadky
+  s rovnakým Vlak a obdobím kdekoľvek v tabuľke, varianty podľa čísla, prázdne Vlak/Varianta/obdobie z riadka nad, údaj
+  varianty v jednom riadku, dni cez polnoc a `Z` ako `TrainDraft.ToTrain`, kontrola `TrainRules`, chyba s riadkom a stĺpcom
+  (`ImportProblem`) zastaví celý import; záznamy koľají a jazykov sú spoločné pre stanicu a číslo (iná bunka = chyba),
+  prázdna bunka = bez záznamov, chýbajúci stĺpec = záznamy ostanú. `TrainImport.Apply` – párovanie podľa Vlak (jedinečné
+  na oboch stranách bez ohľadu na obdobie, inak rovnaké obdobie), nahradenie na mieste alebo všetkých vlakov, rovnaký vlak
+  a rovnaké záznamy = ten istý objekt (export bez úprav nič nezmení, overené korpusom); hlavné okno zapíše výsledok ako
+  jeden krok a pri zmazaných vlakoch ponúkne `TrainImport.RemoveUnused`; tlač zoznamu stanice `StationListPrint` (s dňom ako `StationTimetable.On`, bez
   dňa všetky zastavenia s dňami jazdy a všetkými záznamami koľají). Porovnanie: `Comparison/GrafikonDescriber` opíše
   grafikon alebo jednu stanicu (vlak = číslo + druh z prvého bodu s číslom, varianty po dňoch, záznamy vlaku v staniciach
   grafikonu sú údaje vlaku; pri stanici len vlaky, ktoré ňou idú ako záujmovou), `SettingsDescriber` nastavenie, tabule
@@ -125,9 +134,9 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   s panelom Problémy, zastará len pri zmene `History.Current` alebo `SavedState` (`MarkCompareStale`
   z `UpdateDirtyState`) a vyprázdni sa po otvorení inštalácie.
 - Príkazy hlavného okna cez katalóg `UI/GvxCommands` (ID = názov prvku skratky v config.xml, nemeniť; zoznam stráži
-  `GvxCommandsTests`). Úplnosť prekladu SK/CZ stráži `LocalizationTests`.
+  `GvxCommandsTests`). Úplnosť prekladu SK/CZ stráži `LocalizationTests` (hlavné okno, okno Vlaky z tabuľky, `Resources`).
 - Veľké okná úprav (Hlásenia, Skript hlásení, Stavový diagram, Tabuľky TabTab, Tabule, Upraviť vlak, Nastavenie
-  grafikonu, Hlásenia obsluhy) nemajú `CancelButton` – Escape ich nezatvorí, rozpísané úpravy zahodí len tlačidlo Zrušiť.
+  grafikonu, Hlásenia obsluhy, Vlaky z tabuľky) nemajú `CancelButton` – Escape ich nezatvorí, rozpísané úpravy zahodí len tlačidlo Zrušiť.
   Výberové okná a jednoduché dialógy (Premenovať, Posunúť platnosť, Nový grafikon, Pridať stanicu, Generovať texty) Escape
   zatvára.
 - Okná vznikajú generátorom `tools/formgen.py` (strom prvkov → Designer.cs, `.resx`, `.cs.resx`; `components` pre
@@ -135,7 +144,7 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   `gen_fsetup.py` (Nastavenie grafikonu, pomocné funkcie
   zoznamov používa aj `gen_fconstreports.py`),
   `gen_fstructure.py` (Nový grafikon, Pridať stanicu), `gen_fcode.py` (Stavový diagram, Tabuľky TabTab, Skript hlásení), `gen_freports.py` (Hlásenia, pomocné funkcie z `gen_fcode.py`),
-  `gen_fboards.py` (Tabule, pomocné funkcie berie z `gen_fcode.py`), `gen_fcomparesource.py` (Porovnať grafikony); `formgen.py`
+  `gen_fboards.py` (Tabule, pomocné funkcie berie z `gen_fcode.py`), `gen_fcomparesource.py` (Porovnať grafikony), `gen_fimporttrains.py` (Vlaky z tabuľky); `formgen.py`
   používajú aj `GVDEditor/tools/gen_fcomparesource.py` a `ToolsCore/tools/gen_fprintsheet.py`, `gen_compareview.py`, `gen_problemsview.py`.
   Kým sa Designer.cs neupraví ručne,
   zmena patrí do generátora a okno sa vygeneruje znova (pred tým porovnať výstup so súborom). Texty `Resources` generuje

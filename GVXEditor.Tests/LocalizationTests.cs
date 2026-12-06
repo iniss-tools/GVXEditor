@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Resources;
+using GVXEditor.UI.Exchange;
 using GVXEditor.UI.Main;
 
 namespace GVXEditor.Tests;
@@ -24,9 +25,11 @@ public class LocalizationTests
     ];
 
     [TestMethod]
-    public void HlavneOkno_KazdyTextMaCeskyPreklad()
+    [DataRow(typeof(FMain))]
+    [DataRow(typeof(FImportTrains))]
+    public void Okno_KazdyTextMaCeskyPreklad(Type form)
     {
-        var manager = new ResourceManager(typeof(FMain));
+        var manager = new ResourceManager(form);
         var slovak = Strings(manager, CultureInfo.InvariantCulture)
             .Where(entry => TextProperties.Any(entry.Key.EndsWith) && !NotTranslated.Contains(entry.Key))
             .ToList();

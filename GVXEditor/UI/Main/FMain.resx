@@ -753,6 +753,9 @@
   <data name="tsmimReload.Text" xml:space="preserve">
     <value>O&amp;bnoviť</value>
   </data>
+  <data name="tsmimImportTrains.Text" xml:space="preserve">
+    <value>Vlaky &amp;z tabuľky...</value>
+  </data>
   <data name="tsmimExportTrains.Text" xml:space="preserve">
     <value>&amp;Vlaky do tabuľky...</value>
   </data>
@@ -2235,6 +2238,12 @@
   </data>
   <data name="&gt;&gt;tssFile2.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tsmimImportTrains.Name" xml:space="preserve">
+    <value>tsmimImportTrains</value>
+  </data>
+  <data name="&gt;&gt;tsmimImportTrains.Type" xml:space="preserve">
+    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tsmimExportTrains.Name" xml:space="preserve">
     <value>tsmimExportTrains</value>

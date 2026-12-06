@@ -16,7 +16,7 @@ public class GvxCommandsTests
         var ids = GvxCommands.All.Select(command => command.Id).ToList();
         CollectionAssert.AreEquivalent(new[]
         {
-            "Open", "Save", "VerifyServer", "Reload", "ExportTrains", "PrintTrains", "Compare", "Undo", "Redo", "AddTrain", "EditTrain", "CopyTrain", "DeleteTrain", "RenameNumber", "ShiftValidity", "ViewInstallation", "ViewAnalysis", "ViewCompare", "ResetLayout", "GroupSetup", "ConstReports",
+            "Open", "Save", "VerifyServer", "Reload", "ImportTrains", "ExportTrains", "PrintTrains", "Compare", "Undo", "Redo", "AddTrain", "EditTrain", "CopyTrain", "DeleteTrain", "RenameNumber", "ShiftValidity", "ViewInstallation", "ViewAnalysis", "ViewCompare", "ResetLayout", "GroupSetup", "ConstReports",
             "StateDiagram", "TabTab", "Reports", "LogText", "Boards", "GenerateTexts", "NewGroup", "AddStation", "AppSettings", "InfoApp",
             "CheckUpdates", "ShowLogs", "ReportBug", "SuggestFeature"
         }, ids);

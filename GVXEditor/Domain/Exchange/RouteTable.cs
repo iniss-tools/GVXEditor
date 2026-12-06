@@ -8,9 +8,10 @@ using ToolsCore.Iniss2.Grafikon;
 namespace GVXEditor.Domain.Exchange;
 
 /// <summary>
-/// Vlaky grafikonu ako tabulka po bodoch trasy (export do CSV a Excelu, tvar buduceho importu z tabulky): riadok je bod
-/// trasy varianty v poradi jazdy, udaje vlaku a varianty su v kazdom riadku, kolaj a jazyky len v staniciach grafikonu,
-/// kde vlak riadi server. Hodnoty su ako v subore (kluce priznakov, datumova poznamka), aby sa dali naimportovat spat.
+/// Vlaky grafikonu ako tabulka po bodoch trasy (export do CSV a Excelu, tvar importu z tabulky): riadok je bod trasy
+/// varianty v poradi jazdy, udaje vlaku a varianty su v kazdom riadku, kolaj a jazyky len v staniciach grafikonu, kde vlak
+/// riadi server. Hodnoty su ako v subore (kluce priznakov, datumova poznamka), aby sa dali naimportovat spat; dalsi vlak
+/// s rovnakym cislom ma v stlpci Vlak poradie v zatvorke (<c>964 (2)</c>), aby sa pri importe riadky vlakov nezliali.
 /// </summary>
 internal static class RouteTable
 {
@@ -51,23 +52,33 @@ internal static class RouteTable
     /// <param name="trains">vlaky tak, ako su v subore GV.XML (<see cref="GvFile.Load" />)</param>
     /// <param name="stationName">nazov stanice podla cisla</param>
     /// <param name="stations">subory stanic grafikonu podla cisla stanice (kolaje, jazyky)</param>
-    public static Sheet Write(string title, IEnumerable<GvTrain> trains, Func<int, string> stationName, IReadOnlyDictionary<int, StationFiles> stations)
+    /// <param name="all">vsetky vlaky grafikonu, podla ktorych sa cisluju vlaky s rovnakym cislom (<see cref="TrainKeys" />);
+    /// <see langword="null" /> = <paramref name="trains" /></param>
+    public static Sheet Write(string title, IEnumerable<GvTrain> trains, Func<int, string> stationName, IReadOnlyDictionary<int, StationFiles> stations,
+        IReadOnlyList<GvTrain>? all = null)
     {
         ArgumentNullException.ThrowIfNull(trains);
         ArgumentNullException.ThrowIfNull(stationName);
         ArgumentNullException.ThrowIfNull(stations);
 
+        var list = trains.ToList();
+        var source = all ?? list;
+        var keys = new Dictionary<GvTrain, string>(ReferenceEqualityComparer.Instance);
+        foreach (var (train, key) in source.Zip(TrainKeys(source)))
+            keys.TryAdd(train, key);
+
         var rows = new List<IReadOnlyList<string>>();
-        foreach (var train in trains)
+        foreach (var train in list)
         {
-            var key = TrainKey(train);
+            var key = keys.TryGetValue(train, out var known) ? known : TrainKey(train);
             for (var v = 0; v < train.Variants.Count; v++)
             {
                 var variant = train.Variants[v];
                 for (var i = 0; i < variant.Stops.Count; i++)
                 {
                     var stop = variant.Stops[i];
-                    var files = stop.IsInterest ? stations.GetValueOrDefault(stop.Station) : null;
+                    // stanica grafikonu bez prejazdu: tam ma vlak po uprave kluc Z a zaznamy (aj ked mu v subore chyba)
+                    var files = (stop.Flags & GvStopFlags.Passing) == 0 ? stations.GetValueOrDefault(stop.Station) : null;
                     var number = files is null ? "" : NumberAt(variant, i);
                     rows.Add(
                     [
@@ -128,6 +139,39 @@ internal static class RouteTable
     {
         ArgumentNullException.ThrowIfNull(train);
         return train.Variants.Count == 0 ? "" : train.Variants[0].Stops.Select(Number).FirstOrDefault(number => number.Length > 0) ?? "";
+    }
+
+    /// <summary>
+    /// Hodnoty stlpca Vlak pre vlaky grafikonu v poradi: prve cislo trasy (<see cref="TrainKey" />), dalsi vlak s rovnakym cislom
+    /// ma poradie v zatvorke (<c>964 (2)</c>) - riadky vlakov s rovnakym cislom sa tak pri importe nezlucia.
+    /// </summary>
+    public static List<string> TrainKeys(IReadOnlyList<GvTrain> trains)
+    {
+        ArgumentNullException.ThrowIfNull(trains);
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var keys = new List<string>(trains.Count);
+        foreach (var train in trains)
+        {
+            var key = TrainKey(train);
+            var count = counts.GetValueOrDefault(key) + 1;
+            counts[key] = count;
+            keys.Add(count == 1 ? key : string.Create(CultureInfo.InvariantCulture, $"{key} ({count})"));
+        }
+
+        return keys;
+    }
+
+    /// <summary>
+    /// Cislo vlaku z hodnoty stlpca Vlak bez poradia v zatvorke (<c>964 (2)</c> = <c>964</c>).
+    /// </summary>
+    public static string BaseKey(string key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        var value = key.Trim();
+        var open = value.LastIndexOf(" (", StringComparison.Ordinal);
+        return open > 0 && value.EndsWith(')') && int.TryParse(value[(open + 2)..^1], NumberStyles.None, CultureInfo.InvariantCulture, out _)
+            ? value[..open].TrimEnd()
+            : value;
     }
 
     /// <summary>

@@ -13,6 +13,7 @@ internal static class GvxCommands
     public static CommandInfo Save => new("Save", Resources.Cmd_Save, Shortcut.CtrlS);
     public static CommandInfo VerifyServer => new("VerifyServer", Resources.Cmd_VerifyServer, Shortcut.None);
     public static CommandInfo Reload => new("Reload", Resources.Cmd_Reload, Shortcut.F5);
+    public static CommandInfo ImportTrains => new("ImportTrains", Resources.Cmd_ImportTrains, Shortcut.None);
     public static CommandInfo ExportTrains => new("ExportTrains", Resources.Cmd_ExportTrains, Shortcut.None);
     public static CommandInfo PrintTrains => new("PrintTrains", Resources.Cmd_PrintTrains, Shortcut.None);
     public static CommandInfo Compare => new("Compare", Resources.Cmd_Compare, Shortcut.None);
@@ -55,7 +56,7 @@ internal static class GvxCommands
     /// Vsetky prikazy hlavneho okna pre nastavenia skratiek (strom ich zoradi podla ponuky okna).
     /// </summary>
     public static IReadOnlyList<CommandInfo> All =>
-        [Open, Save, VerifyServer, Reload, ExportTrains, PrintTrains, Compare, Undo, Redo, AddTrain, EditTrain, CopyTrain, DeleteTrain, RenameNumber, ShiftValidity,
+        [Open, Save, VerifyServer, Reload, ImportTrains, ExportTrains, PrintTrains, Compare, Undo, Redo, AddTrain, EditTrain, CopyTrain, DeleteTrain, RenameNumber, ShiftValidity,
          ViewInstallation, ViewAnalysis, ViewCompare, ResetLayout, GroupSetup, ConstReports, StateDiagram, TabTab, Reports, LogText, Boards, GenerateTexts, NewGroup, AddStation,
          AppSettings, InfoApp,
          CheckUpdates, ShowLogs, ReportBug, SuggestFeature];

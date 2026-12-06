@@ -758,6 +758,15 @@ namespace GVXEditor.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Vlaky z tabuľky....
+        /// </summary>
+        internal static string Cmd_ImportTrains {
+            get {
+                return ResourceManager.GetString("Cmd_ImportTrains", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Skript hlásení....
         /// </summary>
         internal static string Cmd_LogText {
@@ -2558,6 +2567,15 @@ namespace GVXEditor.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to import vlakov z tabuľky ({0}).
+        /// </summary>
+        internal static string History_Import {
+            get {
+                return ResourceManager.GetString("History_Import", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to skript hlásení.
         /// </summary>
         internal static string History_LogText {
@@ -2644,6 +2662,312 @@ namespace GVXEditor.Properties {
         internal static string History_UndoItem {
             get {
                 return ResourceManager.GetString("History_UndoItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Názov „{0}“ má viac staníc ({1}), zadajte číslo stanice..
+        /// </summary>
+        internal static string Import_AmbiguousStation {
+            get {
+                return ResourceManager.GetString("Import_AmbiguousStation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nie je dátum, zadajte ho napríklad ako 15.12.2030..
+        /// </summary>
+        internal static string Import_BadDate {
+            get {
+                return ResourceManager.GetString("Import_BadDate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nie je počet dní..
+        /// </summary>
+        internal static string Import_BadDay {
+            get {
+                return ResourceManager.GetString("Import_BadDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: príznak „{1}“ neexistuje, použite {2}..
+        /// </summary>
+        internal static string Import_BadFlag {
+            get {
+                return ResourceManager.GetString("Import_BadFlag", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nemá tvar jazykov, napríklad cz,en alebo cz [jede v 6]; cz,en..
+        /// </summary>
+        internal static string Import_BadLanguages {
+            get {
+                return ResourceManager.GetString("Import_BadLanguages", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nie je číslo stanice..
+        /// </summary>
+        internal static string Import_BadStation {
+            get {
+                return ResourceManager.GetString("Import_BadStation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nie je čas, zadajte ho napríklad ako 8:15..
+        /// </summary>
+        internal static string Import_BadTime {
+            get {
+                return ResourceManager.GetString("Import_BadTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nemá tvar koľají, napríklad 2, 2 / 3 alebo 2 [jede v 6]; 1..
+        /// </summary>
+        internal static string Import_BadTrack {
+            get {
+                return ResourceManager.GetString("Import_BadTrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ nie je číslo varianty..
+        /// </summary>
+        internal static string Import_BadVariant {
+            get {
+                return ResourceManager.GetString("Import_BadVariant", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schránka neobsahuje text. Skopírujte bunky v Exceli alebo text CSV..
+        /// </summary>
+        internal static string Import_ClipboardEmpty {
+            get {
+                return ResourceManager.GetString("Import_ClipboardEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neimportovať.
+        /// </summary>
+        internal static string Import_ColumnNone {
+            get {
+                return ResourceManager.GetString("Import_ColumnNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Grafikon {0} bude mať len vlaky z tabuľky. Vlaky, ktoré tabuľka nemá ({1}), sa zmažú. Pokračovať?.
+        /// </summary>
+        internal static string Import_ConfirmReplace {
+            get {
+                return ResourceManager.GetString("Import_ConfirmReplace", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} „{1}“ sa líši od „{2}“ v riadku {3}, údaj platí pre celú variantu..
+        /// </summary>
+        internal static string Import_Conflict {
+            get {
+                return ResourceManager.GetString("Import_Conflict", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Načítajte tabuľku zo schránky, zo súboru CSV alebo zo zošita Excelu..
+        /// </summary>
+        internal static string Import_Empty {
+            get {
+                return ResourceManager.GetString("Import_Empty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľka má chyby, opravte ich pred importom..
+        /// </summary>
+        internal static string Import_Errors {
+            get {
+                return ResourceManager.GetString("Import_Errors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľku {0} sa nepodarilo načítať: {1}.
+        /// </summary>
+        internal static string Import_LoadFailed {
+            get {
+                return ResourceManager.GetString("Import_LoadFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľka nemá stĺpec {0}. Vyberte ho kliknutím na hlavičku stĺpca..
+        /// </summary>
+        internal static string Import_MissingColumns {
+            get {
+                return ResourceManager.GetString("Import_MissingColumns", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľka nič nemení, vlaky aj záznamy staníc sú rovnaké ako v grafikone..
+        /// </summary>
+        internal static string Import_NoChange {
+            get {
+                return ResourceManager.GetString("Import_NoChange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľka nemá riadky s údajmi..
+        /// </summary>
+        internal static string Import_NoRows {
+            get {
+                return ResourceManager.GetString("Import_NoRows", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Riadok nemá stanicu, zadajte jej číslo alebo názov..
+        /// </summary>
+        internal static string Import_NoStation {
+            get {
+                return ResourceManager.GetString("Import_NoStation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} je prázdny a nad riadkom nie je vlak, ku ktorému by patril..
+        /// </summary>
+        internal static string Import_NoTrain {
+            get {
+                return ResourceManager.GetString("Import_NoTrain", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} pre číslo {1} v stanici {2} sa líši od riadku {3}, záznamy čísla sú v stanici spoločné..
+        /// </summary>
+        internal static string Import_RecordConflict {
+            get {
+                return ResourceManager.GetString("Import_RecordConflict", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} sa vynechá, súbory stanice {1} sa nepodarilo načítať..
+        /// </summary>
+        internal static string Import_RecordNoFiles {
+            get {
+                return ResourceManager.GetString("Import_RecordNoFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} sa vynechá, stanica {1} nie je v grafikone alebo ňou vlak prechádza..
+        /// </summary>
+        internal static string Import_RecordOutside {
+            get {
+                return ResourceManager.GetString("Import_RecordOutside", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: server poznámku {1} v období vlaku nerozvinie a záznam nebude platiť..
+        /// </summary>
+        internal static string Import_RecordValidity {
+            get {
+                return ResourceManager.GetString("Import_RecordValidity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Riadok {0}: {1}.
+        /// </summary>
+        internal static string Import_Row {
+            get {
+                return ResourceManager.GetString("Import_Row", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Riadok {0}, vlak {1}: {2}.
+        /// </summary>
+        internal static string Import_RowTrain {
+            get {
+                return ResourceManager.GetString("Import_RowTrain", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vlaky v tabuľke: {0}. Nové {1}, nahradené {2}, bez zmeny {3}..
+        /// </summary>
+        internal static string Import_Summary {
+            get {
+                return ResourceManager.GetString("Import_Summary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tabuľka má chyby ({0}). Opravte bunky alebo typy stĺpcov..
+        /// </summary>
+        internal static string Import_SummaryErrors {
+            get {
+                return ResourceManager.GetString("Import_SummaryErrors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vlaky v tabuľke: {0}. Nové {1}, nahradené {2}, bez zmeny {3}, zmazané {4}..
+        /// </summary>
+        internal static string Import_SummaryRemoved {
+            get {
+                return ResourceManager.GetString("Import_SummaryRemoved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jazyk {0} banka zvukov nemá..
+        /// </summary>
+        internal static string Import_UnknownLanguage {
+            get {
+                return ResourceManager.GetString("Import_UnknownLanguage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stanica „{0}“ nie je v názvoch staníc grafikonov, zadajte jej číslo..
+        /// </summary>
+        internal static string Import_UnknownStation {
+            get {
+                return ResourceManager.GetString("Import_UnknownStation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Koľaj {0} stanica {1} nemá..
+        /// </summary>
+        internal static string Import_UnknownTrack {
+            get {
+                return ResourceManager.GetString("Import_UnknownTrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Druh {0} nie je medzi druhmi vlakov inštalácie..
+        /// </summary>
+        internal static string Import_UnknownType {
+            get {
+                return ResourceManager.GetString("Import_UnknownType", resourceCulture);
             }
         }
 
