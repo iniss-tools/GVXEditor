@@ -32,15 +32,15 @@ internal static class InstallationChecks
         var dataDir = workspace.DataDir;
 
         foreach (var file in RequiredDataFiles.Where(file => !File.Exists(Path.Combine(dataDir, file))))
-            findings.Add(new Finding(FindingSeverity.Error, -1, -1, Resources.Place_Data, Text(Resources.Check_MissingFile, file)));
+            findings.Add(new Finding(FindingSeverity.Error, FindingCodes.MissingFile, -1, -1, Resources.Place_Data, Text(Resources.Check_MissingFile, file)));
         if (!workspace.Groups.Any(group => File.Exists(Path.Combine(dataDir, group.Group.Name, GvStationsFile.FileName))))
-            findings.Add(new Finding(FindingSeverity.Error, -1, -1, Resources.Place_Data, Resources.Check_NoStationNames));
+            findings.Add(new Finding(FindingSeverity.Error, FindingCodes.NoStationNames, -1, -1, Resources.Place_Data, Resources.Check_NoStationNames));
 
         var config = Read(() => Iniss2Config.Read(dataDir), new Iniss2Config(0), dataDir);
         if (config.PpvDataDirectory.Length > 0)
-            findings.Add(new Finding(FindingSeverity.Warning, -1, -1, Resources.Place_Data, Text(Resources.Check_Ppv, config.PpvDataDirectory)));
+            findings.Add(new Finding(FindingSeverity.Warning, FindingCodes.PpvSync, -1, -1, Resources.Place_Data, Text(Resources.Check_Ppv, config.PpvDataDirectory)));
         if (config.DataBackupPath.Length > 0)
-            findings.Add(new Finding(FindingSeverity.Info, -1, -1, Resources.Place_Data, Text(Resources.Check_Backup, config.DataBackupPath)));
+            findings.Add(new Finding(FindingSeverity.Info, FindingCodes.DataBackup, -1, -1, Resources.Place_Data, Text(Resources.Check_Backup, config.DataBackupPath)));
 
         var trainTypes = Read(() => TrTypesFile.ReadKeys(dataDir), null, dataDir)?.ToHashSet(StringComparer.Ordinal);
         var keys = new KeyCatalog(workspace.Functions, workspace.FunctionDescriptions, workspace.ConstReports);
@@ -69,7 +69,7 @@ internal static class InstallationChecks
 
         foreach (var report in workspace.ConstReports.Where(report => report.Function.Trim().Length > 0 && !functions.ContainsKey(report.Function.Trim())))
         {
-            findings.Add(new Finding(FindingSeverity.Warning, -1, -1, Resources.Place_Data,
+            findings.Add(new Finding(FindingSeverity.Warning, FindingCodes.ConstReportMissing, -1, -1, Resources.Place_Data,
                 Text(Resources.Check_ConstReportMissing, report.Key, report.Name, report.Function)));
         }
 
@@ -84,14 +84,14 @@ internal static class InstallationChecks
                 {
                     started.Add(key.Name.Trim());
                     if (key.Name.Trim().Length > 0 && !functions.ContainsKey(key.Name.Trim()))
-                        findings.Add(new Finding(FindingSeverity.Warning, g, -1, where, Text(Resources.Check_ReportKeyMissing, key.Name)));
+                        findings.Add(new Finding(FindingSeverity.Warning, FindingCodes.ReportKeyMissing, g, -1, where, Text(Resources.Check_ReportKeyMissing, key.Name)));
                 }
 
                 foreach (var node in station.Code?.Diagram?.Graphs.SelectMany(graph => graph.Nodes) ?? [])
                 {
                     started.Add(node.Report.Trim());
                     if (node.Report.Trim().Length > 0 && !functions.ContainsKey(node.Report.Trim()))
-                        findings.Add(new Finding(FindingSeverity.Warning, g, -1, where, Text(Resources.Check_StateReportMissing, node.Key, node.Report)));
+                        findings.Add(new Finding(FindingSeverity.Warning, FindingCodes.StateReportMissing, g, -1, where, Text(Resources.Check_StateReportMissing, node.Key, node.Report)));
                 }
             }
         }
@@ -101,7 +101,7 @@ internal static class InstallationChecks
             if (!started.Contains(name) && !SpecialReports.Contains(name)
                 && attributes.Any(attribute => ScriptReportKinds.TryParse(attribute, out var kind)
                                                && kind == ScriptReportKind.Basic))
-                findings.Add(new Finding(FindingSeverity.Info, -1, -1, Resources.Place_Data, Text(Resources.Check_UnusedBasicReport, name)));
+                findings.Add(new Finding(FindingSeverity.Info, FindingCodes.UnusedBasicReport, -1, -1, Resources.Place_Data, Text(Resources.Check_UnusedBasicReport, name)));
         }
     }
 
@@ -130,12 +130,13 @@ internal static class InstallationChecks
     {
         var group = workspace.Groups[g];
         var place = Text(Resources.Place_Group, group.Group.Name);
-        void Add(FindingSeverity severity, int train, string where, string message) => findings.Add(new Finding(severity, g, train, where, message));
+        void Add(FindingSeverity severity, string code, int train, string where, string message) =>
+            findings.Add(new Finding(severity, code, g, train, where, message));
 
         if (group.Error is { } error)
-            Add(FindingSeverity.Error, -1, place, Text(Resources.Check_GroupFailed, error));
+            Add(FindingSeverity.Error, FindingCodes.GroupUnreadable, -1, place, Text(Resources.Check_GroupFailed, error));
         if (group.NoticesError is { } noticesError)
-            Add(FindingSeverity.Error, -1, place, Text(Resources.Check_NoticesFailed, noticesError));
+            Add(FindingSeverity.Error, FindingCodes.NoticesUnreadable, -1, place, Text(Resources.Check_NoticesFailed, noticesError));
 
         var groupDir = Path.Combine(workspace.DataDir, group.Group.Name);
         foreach (var station in group.Stations)
@@ -143,11 +144,11 @@ internal static class InstallationChecks
             var where = Text(Resources.Place_Station, place, station.Station.Directory);
             var stationDir = Path.Combine(groupDir, station.Station.Directory);
             if (station.Error is { } stationError)
-                Add(FindingSeverity.Error, -1, where, Text(Resources.Check_StationFailed, stationError));
+                Add(FindingSeverity.Error, FindingCodes.StationUnreadable, -1, where, Text(Resources.Check_StationFailed, stationError));
             foreach (var file in new[] { StateDiagramFile.FileName, DirListXml.StationNumberFile }.Where(file => !File.Exists(Path.Combine(stationDir, file))))
-                Add(FindingSeverity.Error, -1, where, Text(Resources.Check_MissingFile, file));
+                Add(FindingSeverity.Error, FindingCodes.MissingFile, -1, where, Text(Resources.Check_MissingFile, file));
             if (!File.Exists(Path.Combine(stationDir, ReportKeysFile.FileName)))
-                Add(FindingSeverity.Warning, -1, where, Resources.Check_MissingReportKeys);
+                Add(FindingSeverity.Warning, FindingCodes.ReportKeysFileMissing, -1, where, Resources.Check_MissingReportKeys);
         }
 
         if (group.Timetable is not { } timetable)
@@ -164,15 +165,15 @@ internal static class InstallationChecks
         {
             var where = Text(Resources.Place_Station, place, station.Station.Directory);
             if (station.Files is { } files)
-                CheckStation(station, files, server.TrainRanges(station.Station.Station), keys, (severity, message) => Add(severity, -1, where, message));
-            CheckSameNumber(server, station.Station.Station, (severity, message) => Add(severity, -1, where, message));
+                CheckStation(station, files, server.TrainRanges(station.Station.Station), keys, (severity, code, message) => Add(severity, code, -1, where, message));
+            CheckSameNumber(server, station.Station.Station, (severity, code, message) => Add(severity, code, -1, where, message));
         }
 
-        CheckNotices(group, timetable, keys, (severity, message) => Add(severity, -1, place, message));
+        CheckNotices(group, timetable, keys, (severity, code, message) => Add(severity, code, -1, place, message));
     }
 
     private static void CheckTrains(GroupDocument group, GvFile timetable, Iniss2Workspace workspace, HashSet<string>? trainTypes, GvFile? agvTimetable,
-        Action<FindingSeverity, int, string, string> add, string place)
+        Action<FindingSeverity, string, int, string, string> add, string place)
     {
         var interest = group.InterestStations;
         var unnamed = new SortedSet<int>();
@@ -186,7 +187,7 @@ internal static class InstallationChecks
 
             // pravidla okna Upravit vlak: chyba okna (napr. vlak s jednym bodom) server neodmietne, je to upozornenie
             foreach (var problem in TrainRules.Check(TrainDraft.Of(train), interest, workspace.StationName))
-                add(FindingSeverity.Warning, i, where, problem.Message);
+                add(FindingSeverity.Warning, FindingCodes.InvalidTrain, i, where, problem.Message);
 
             var stops = train.Variants.SelectMany(variant => variant.Stops).ToList();
             if (trainTypes is not null)
@@ -204,19 +205,19 @@ internal static class InstallationChecks
                 unnamed.Add(stop.Station);
 
             if (loadedRoutes is not null && !loadedRoutes.Contains(RouteOf(train)))
-                add(FindingSeverity.Warning, i, where, Text(Resources.Check_AgvChanged, TrainLabel(train)));
+                add(FindingSeverity.Warning, FindingCodes.AgvRouteChanged, i, where, Text(Resources.Check_AgvChanged, TrainLabel(train)));
         }
 
         // jedno zistenie za druh a za vsetky stanice bez nazvu - v datach ich byva vela
         foreach (var (type, trains) in unknownTypes)
         {
-            add(FindingSeverity.Warning, trains[0], Text(Resources.Place_Train, place, TrainLabel(timetable.Trains[trains[0]])),
+            add(FindingSeverity.Warning, FindingCodes.UnknownTrainType, trains[0], Text(Resources.Place_Train, place, TrainLabel(timetable.Trains[trains[0]])),
                 Text(Resources.Check_TrainType, type, trains.Count, TrainLabel(timetable.Trains[trains[0]])));
         }
 
         if (unnamed.Count > 0)
         {
-            add(FindingSeverity.Warning, -1, place,
+            add(FindingSeverity.Warning, FindingCodes.UnnamedStation, -1, place,
                 Text(Resources.Check_StationName, unnamed.Count, string.Join(", ", unnamed.Select(station => station.ToString(CultureInfo.InvariantCulture)))));
         }
     }
@@ -230,7 +231,7 @@ internal static class InstallationChecks
             .FirstOrDefault(number => number.Length > 0) ?? "?";
 
     private static void CheckStation(StationDocument station, StationFiles files, Dictionary<string, (DateOnly From, DateOnly To)> ranges, KeyCatalog keys,
-        Action<FindingSeverity, string> add)
+        Action<FindingSeverity, string, string> add)
     {
         void Records(string file, IEnumerable<(string Number, string Validity)> records)
         {
@@ -238,12 +239,12 @@ internal static class InstallationChecks
             {
                 if (!ranges.TryGetValue(number.Key, out var range))
                 {
-                    add(FindingSeverity.Info, Text(Resources.Check_UnusedRecord, file, number.Key, number.Count()));
+                    add(FindingSeverity.Info, FindingCodes.UnusedRecord, Text(Resources.Check_UnusedRecord, file, number.Key, number.Count()));
                     continue;
                 }
 
                 foreach (var record in number.Where(record => GvValidity.Check(range.From, range.To, record.Validity) != GvValidityProblem.None))
-                    add(FindingSeverity.Warning, Text(Resources.Check_RecordValidity, file, record.Validity, number.Key));
+                    add(FindingSeverity.Warning, FindingCodes.RecordValidity, Text(Resources.Check_RecordValidity, file, record.Validity, number.Key));
             }
         }
 
@@ -261,15 +262,15 @@ internal static class InstallationChecks
             foreach (var record in files.Positions)
             {
                 foreach (var track in new[] { record.ArrivalTrack, record.DepartureTrack }.Where(track => track.Length > 0 && !tracks.Contains(track)).Distinct())
-                    add(FindingSeverity.Warning, Text(Resources.Check_RecordTrack, track, record.Train));
+                    add(FindingSeverity.Warning, FindingCodes.UnknownTrack, Text(Resources.Check_RecordTrack, track, record.Train));
             }
         }
 
         foreach (var record in files.Additions.Where(record => !keys.IsKnown(record.Key)))
-            add(FindingSeverity.Warning, Text(Resources.Check_RecordKey, Resources.File_Additions, record.Key, record.Number));
+            add(FindingSeverity.Warning, FindingCodes.UnknownRecordKey, Text(Resources.Check_RecordKey, Resources.File_Additions, record.Key, record.Number));
     }
 
-    private static void CheckNotices(GroupDocument group, GvFile timetable, KeyCatalog keys, Action<FindingSeverity, string> add)
+    private static void CheckNotices(GroupDocument group, GvFile timetable, KeyCatalog keys, Action<FindingSeverity, string, string> add)
     {
         var interest = group.InterestStations;
         var lockoutNumbers = timetable.Trains.Select(train => TrainStations.LockoutNumber(train, interest)).ToHashSet(StringComparer.Ordinal);
@@ -279,15 +280,15 @@ internal static class InstallationChecks
         void Notice(string file, string number, string key, DateOnly from, DateOnly to, string validity)
         {
             if (GvValidity.Check(from, to == DateOnly.MinValue ? DateOnly.MaxValue : to, validity) != GvValidityProblem.None)
-                add(FindingSeverity.Warning, Text(Resources.Check_RecordValidity, file, validity, number));
+                add(FindingSeverity.Warning, FindingCodes.RecordValidity, Text(Resources.Check_RecordValidity, file, validity, number));
             if (!keys.IsKnown(key))
-                add(FindingSeverity.Warning, Text(Resources.Check_RecordKey, file, key, number));
+                add(FindingSeverity.Warning, FindingCodes.UnknownRecordKey, Text(Resources.Check_RecordKey, file, key, number));
         }
 
         foreach (var lockouts in (group.Lockouts ?? []).GroupBy(record => record.Number, StringComparer.Ordinal))
         {
             if (!lockoutNumbers.Contains(lockouts.Key))
-                add(FindingSeverity.Info, Text(Resources.Check_UnusedRecord, Resources.File_Lockouts, lockouts.Key, lockouts.Count()));
+                add(FindingSeverity.Info, FindingCodes.UnusedRecord, Text(Resources.Check_UnusedRecord, Resources.File_Lockouts, lockouts.Key, lockouts.Count()));
             else
             {
                 foreach (var record in lockouts)
@@ -298,7 +299,7 @@ internal static class InstallationChecks
         foreach (var diversions in (group.Diversions ?? []).GroupBy(record => (record.Station, record.Number)))
         {
             if (!stationKeys.Contains(diversions.Key))
-                add(FindingSeverity.Info, Text(Resources.Check_UnusedRecord, Resources.File_Diversions, diversions.Key.Number, diversions.Count()));
+                add(FindingSeverity.Info, FindingCodes.UnusedRecord, Text(Resources.Check_UnusedRecord, Resources.File_Diversions, diversions.Key.Number, diversions.Count()));
             else
             {
                 foreach (var record in diversions)
@@ -308,7 +309,7 @@ internal static class InstallationChecks
     }
 
     // dva rozne vlaky s rovnakym cislom pri odchode v rovnaky den v stanici - zaznamy stanice dostanu oba
-    private static void CheckSameNumber(GvFile server, int station, Action<FindingSeverity, string> add)
+    private static void CheckSameNumber(GvFile server, int station, Action<FindingSeverity, string, string> add)
     {
         var days = new Dictionary<string, Dictionary<DateOnly, GvTrain>>(StringComparer.Ordinal);
         var reported = new HashSet<string>(StringComparer.Ordinal);
@@ -335,7 +336,7 @@ internal static class InstallationChecks
                         var date = call.DateAtStation(train.From.AddDays(d));
                         if (dates.TryGetValue(date, out var other) && !ReferenceEquals(other, train))
                         {
-                            add(FindingSeverity.Warning, Text(Resources.Check_SameNumber, number, date.ToString("d", CultureInfo.CurrentCulture)));
+                            add(FindingSeverity.Warning, FindingCodes.SameTrainNumber, Text(Resources.Check_SameNumber, number, date.ToString("d", CultureInfo.CurrentCulture)));
                             reported.Add(number);
                             break;
                         }

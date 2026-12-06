@@ -123,15 +123,6 @@
   <data name="AddStation_Title" xml:space="preserve">
     <value>Přidat stanici do grafikonu {0}</value>
   </data>
-  <data name="Analysis_Errors" xml:space="preserve">
-    <value>Chyby: {0}</value>
-  </data>
-  <data name="Analysis_Infos" xml:space="preserve">
-    <value>Informace: {0}</value>
-  </data>
-  <data name="Analysis_Warnings" xml:space="preserve">
-    <value>Upozornění: {0}</value>
-  </data>
   <data name="Analysis_WithServer" xml:space="preserve">
     <value>Včetně ověření kódem serveru</value>
   </data>
@@ -335,9 +326,6 @@
   </data>
   <data name="Cmd_Boards" xml:space="preserve">
     <value>Tabule...</value>
-  </data>
-  <data name="Cmd_Check" xml:space="preserve">
-    <value>Zkontrolovat instalaci</value>
   </data>
   <data name="Cmd_Compare" xml:space="preserve">
     <value>Porovnat grafikony</value>
@@ -1937,15 +1925,6 @@ Přepsat je změnami z GVXEditoru? Při Ne zůstanou beze změny.</value>
   </data>
   <data name="Setup_UnknownFunction" xml:space="preserve">
     <value>{0}: vzor {1} není funkce LogText.</value>
-  </data>
-  <data name="Severity_Error" xml:space="preserve">
-    <value>Chyba</value>
-  </data>
-  <data name="Severity_Info" xml:space="preserve">
-    <value>Informace</value>
-  </data>
-  <data name="Severity_Warning" xml:space="preserve">
-    <value>Upozornění</value>
   </data>
   <data name="StationList_Arrivals" xml:space="preserve">
     <value>Příjezdy</value>

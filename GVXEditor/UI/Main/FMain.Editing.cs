@@ -34,7 +34,6 @@ internal partial class FMain
     private void CreateEditCommands()
     {
         _commands.Add(GvxCommands.Save, () => _ = SaveWorkspaceAsync(), () => _ctx.Workspace?.IsDirty == true).Bind(tsmimSave, tsbSave);
-        _commands.Add(GvxCommands.Check, ShowAnalysis, () => _ctx.Workspace is not null).Bind(tsmimCheck);
         _commands.Add(GvxCommands.VerifyServer, VerifyServer, () => _ctx.Workspace is not null).Bind(tsmimVerifyServer);
         _commands.Add(GvxCommands.Undo, () => Undo(1), () => _ctx.Workspace?.History.CanUndo == true).Bind(tsmimUndo, tssbUndo);
         _commands.Add(GvxCommands.Redo, () => Redo(1), () => _ctx.Workspace?.History.CanRedo == true).Bind(tsmimRedo, tssbRedo);

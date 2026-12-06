@@ -74,33 +74,6 @@ namespace GVXEditor.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Chyby: {0}.
-        /// </summary>
-        internal static string Analysis_Errors {
-            get {
-                return ResourceManager.GetString("Analysis_Errors", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Informácie: {0}.
-        /// </summary>
-        internal static string Analysis_Infos {
-            get {
-                return ResourceManager.GetString("Analysis_Infos", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Upozornenia: {0}.
-        /// </summary>
-        internal static string Analysis_Warnings {
-            get {
-                return ResourceManager.GetString("Analysis_Warnings", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Vrátane overenia kódom servera.
         /// </summary>
         internal static string Analysis_WithServer {
@@ -709,15 +682,6 @@ namespace GVXEditor.Properties {
         internal static string Cmd_Boards {
             get {
                 return ResourceManager.GetString("Cmd_Boards", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Skontrolovať inštaláciu.
-        /// </summary>
-        internal static string Cmd_Check {
-            get {
-                return ResourceManager.GetString("Cmd_Check", resourceCulture);
             }
         }
 
@@ -5506,33 +5470,6 @@ namespace GVXEditor.Properties {
         internal static string Setup_UnknownFunction {
             get {
                 return ResourceManager.GetString("Setup_UnknownFunction", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Chyba.
-        /// </summary>
-        internal static string Severity_Error {
-            get {
-                return ResourceManager.GetString("Severity_Error", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Informácia.
-        /// </summary>
-        internal static string Severity_Info {
-            get {
-                return ResourceManager.GetString("Severity_Info", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Upozornenie.
-        /// </summary>
-        internal static string Severity_Warning {
-            get {
-                return ResourceManager.GetString("Severity_Warning", resourceCulture);
             }
         }
 

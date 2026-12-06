@@ -105,9 +105,11 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   (`DateLimit.Loc = Cz` v `Program`) bez ohľadu na jazyk UI. Sviatky vždy české.
 - Hlavné okno má ukotviteľné panely ExControls `ExDockManager` (`UI/Main/FMain.Docking.cs`, spoločné časti
   `ToolsCore.Tools.AppDock`): návrh okna má strom `tvData` a dokument `pDocument` vedľa seba, za behu idú do panela
-  Inštalácia a do `Document`; panel Problémy (kontrola inštalácie) je `UI/Analysis/AnalysisView` (filtre závažnosti, kontrola po
-  zmene s oneskorením cez `UpdateDirtyState`, skrytý panel až po zobrazení, výsledok overenia kódom servera platí do
-  ďalšej zmeny). Kľúče panelov `Installation`/`Analysis`/`Compare` sú v uloženom rozložení (`ConfigBase.DockLayout`, ukladá sa
+  Inštalácia a do `Document`; panel Problémy (kontrola inštalácie) je `UI/Analysis/AnalysisView` (ToolsCore `ProblemsView`, riadok
+  `FindingRow`, bez stĺpca Riešenie `HasSolution = false`, kód zistenia z katalógu `Domain/Analysis/FindingCodes` – nemeniť,
+  uvádza ho docs aj MCP; tlačidlo Overiť kódom servera cez `AddAction`; kontrola po zmene s oneskorením cez `UpdateDirtyState`
+  a po návrate do programu – `WndProc`, `AppActivation`, `RefreshIfChanged`; skrytý panel až po zobrazení, výsledok
+  overenia kódom servera platí do ďalšej zmeny, príkaz Skontrolovať inštaláciu je zrušený). Kľúče panelov `Installation`/`Analysis`/`Compare` sú v uloženom rozložení (`ConfigBase.DockLayout`, ukladá sa
   pri zatvorení okna) – nemeniť; panely sa pridávajú pred `ApplyThemeAndFonts`, rozloženie sa obnoví až po ňom.
 - Export, tlač a porovnanie (partial `FMain.Export`/`FMain.Compare`; spoločné časti ToolsCore `Sheets`, `Comparison`,
   `Forms/Print`, `Forms/Compare`): tabuľka vlakov `Exchange/RouteTable` po bodoch trasy (riadok = bod trasy varianty,
@@ -130,11 +132,11 @@ ikony SVG) a logovania (Serilog) sú v `../ToolsCore/AGENTS.md` – platia aj tu
   zatvára.
 - Okná vznikajú generátorom `tools/formgen.py` (strom prvkov → Designer.cs, `.resx`, `.cs.resx`; `components` pre
   `ContextMenuStrip`, stĺpec `combo`): `tools/gen_fmain.py`, `gen_fedittrain.py`, `gen_fshift.py`, `gen_frename.py`,
-  `gen_analysisview.py` (panel Problémy, UserControl), `gen_fsetup.py` (Nastavenie grafikonu, pomocné funkcie
+  `gen_fsetup.py` (Nastavenie grafikonu, pomocné funkcie
   zoznamov používa aj `gen_fconstreports.py`),
   `gen_fstructure.py` (Nový grafikon, Pridať stanicu), `gen_fcode.py` (Stavový diagram, Tabuľky TabTab, Skript hlásení), `gen_freports.py` (Hlásenia, pomocné funkcie z `gen_fcode.py`),
   `gen_fboards.py` (Tabule, pomocné funkcie berie z `gen_fcode.py`), `gen_fcomparesource.py` (Porovnať grafikony); `formgen.py`
-  používajú aj `GVDEditor/tools/gen_fcomparesource.py` a `ToolsCore/tools/gen_fprintsheet.py`, `gen_compareview.py`.
+  používajú aj `GVDEditor/tools/gen_fcomparesource.py` a `ToolsCore/tools/gen_fprintsheet.py`, `gen_compareview.py`, `gen_problemsview.py`.
   Kým sa Designer.cs neupraví ručne,
   zmena patrí do generátora a okno sa vygeneruje znova (pred tým porovnať výstup so súborom). Texty `Resources` generuje
   `tools/gen_resources.py`.

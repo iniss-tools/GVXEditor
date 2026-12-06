@@ -303,9 +303,6 @@
   <data name="tsmimSave.Text" xml:space="preserve">
     <value>&amp;Uložit</value>
   </data>
-  <data name="tsmimCheck.Text" xml:space="preserve">
-    <value>&amp;Zkontrolovat instalaci</value>
-  </data>
   <data name="tsmimVerifyServer.Text" xml:space="preserve">
     <value>Ověřit &amp;kódem serveru</value>
   </data>

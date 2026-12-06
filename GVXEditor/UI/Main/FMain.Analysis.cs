@@ -1,17 +1,27 @@
 using GVXEditor.Domain.Analysis;
-using Serilog;
+using ToolsCore.Tools;
 
 namespace GVXEditor.UI.Main;
 
 internal partial class FMain
 {
-    // prikaz Skontrolovat instalaciu: zobrazi panel kontroly a skontroluje hned
-    private void ShowAnalysis()
+    /// <inheritdoc />
+    protected override void WndProc(ref Message m)
     {
-        if (_ctx.Workspace is { } workspace)
-            Log.Information("Kontrola instalacie {DataDir}", workspace.DataDir);
-        _dock.ShowPanel(_analysisPanel);
-        RefreshAnalysis();
+        base.WndProc(ref m);
+        // po navrate z ineho programu - subory instalacie mohol medzitym zmenit iny program (napriklad server)
+        if (AppActivation.IsReturn(m) && IsHandleCreated)
+            BeginInvoke(CheckAfterReturn);
+    }
+
+    private void CheckAfterReturn()
+    {
+        if (IsDisposed || _ctx.Workspace is null)
+            return;
+        if (_analysisPanel.IsShown)
+            _analysisView.RefreshIfChanged();
+        else
+            _analysisStale = true;
     }
 
     /// <summary>

@@ -35,6 +35,10 @@
                   "description": "error, warning or info.",
                   "type": "string"
                 },
+                "code": {
+                  "description": "Kind of the finding, the same as in the Code column of the Problems panel and in the documentation.",
+                  "type": "string"
+                },
                 "place": {
                   "description": "Where: group, station, train or file.",
                   "type": "string"
@@ -60,6 +64,7 @@
               },
               "required": [
                 "severity",
+                "code",
                 "place",
                 "message",
                 "group",
@@ -2523,6 +2528,10 @@
                   "description": "error, warning or info.",
                   "type": "string"
                 },
+                "code": {
+                  "description": "Kind of the finding, the same as in the Code column of the Problems panel and in the documentation.",
+                  "type": "string"
+                },
                 "place": {
                   "description": "Where: group, station, train or file.",
                   "type": "string"
@@ -2548,6 +2557,7 @@
               },
               "required": [
                 "severity",
+                "code",
                 "place",
                 "message",
                 "group",

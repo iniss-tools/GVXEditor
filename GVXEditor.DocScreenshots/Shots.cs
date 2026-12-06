@@ -240,16 +240,16 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
                 Field<DataGridView>(form, "dgvPreview").ClearSelection();
             });
 
-            // panel Problemy v hlavnom okne (prikaz Skontrolovat instalaciu)
+            // panel Problemy v hlavnom okne (kontrola instalacie)
             Shot("kontrola/kontrola-instalacie", main, _ =>
             {
                 var tree = Field<ExTreeView>(main, "tvData");
                 tree.SelectedNode = tree.Nodes[0];
                 Pump.Events();
-                typeof(FMain).GetMethod("ShowAnalysis", Any)!.Invoke(main, null);
+                Field<ExDockManager>(main, "_dock").ShowPanel(Field<ExDockPanel>(main, "_analysisPanel"));
+                Method(main, "RefreshAnalysis");
                 Pump.Events();
-                var view = Field<AnalysisView>(main, "_analysisView");
-                Field<DataGridView>(view, "dgvFindings").ClearSelection();
+                Field<AnalysisView>(main, "_analysisView").Grid.ClearSelection();
                 Field<DataGridView>(main, "dgvTrains").ClearSelection();
             }, dispose: false);
 

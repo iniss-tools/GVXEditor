@@ -1,25 +1,29 @@
-using System.Globalization;
 using GVXEditor.Domain.Analysis;
 using GVXEditor.Domain.Server;
 using GVXEditor.Properties;
 using Serilog;
+using ToolsCore.Forms.Problems;
 using ToolsCore.Icons;
 
 namespace GVXEditor.UI.Analysis;
 
 /// <summary>
-/// Panel Problemy (kontrola instalacie) v hlavnom okne (ako Zoznam chyb vo Visual Studiu): zistenia aktualneho stavu vratane
-/// neulozenych zmien, filtre zavaznosti s poctom, opakovanie kontroly a overenie kodom servera. Dvojklik alebo Enter
-/// prejde na grafikon a vlak zistenia. Po zmene instalacie hlavne okno kontrolu zopakuje (<see cref="ScheduleRefresh" />).
+/// Panel Problemy (kontrola instalacie) v hlavnom okne: spolocny panel ToolsCore so zisteniami aktualneho stavu vratane
+/// neulozenych zmien a tlacidlom Overit kodom servera. Prejst na miesto (aj dvojklik a Enter) otvori grafikon a vlak
+/// zistenia. Kontrolu zopakuje hlavne okno po zmene instalacie (<see cref="ScheduleRefresh" />) a po navrate do programu
+/// (<see cref="RefreshIfChanged" /> - subory sa mohli zmenit zvonka).
 /// </summary>
-internal partial class AnalysisView : UserControl
+internal sealed class AnalysisView : ProblemsView
 {
     private readonly EditorContext _ctx;
-    private readonly Action<Finding> _navigate;
 
     // kontrola az po chvili bez dalsej zmeny (pisanie v okne, viac krokov za sebou)
     private readonly System.Windows.Forms.Timer _refreshTimer = new() { Interval = 400 };
+    private readonly IconToolStripButton _verify;
     private List<Finding> _findings = [];
+
+    // posledna kontrola bez overenia kodom servera - navrat do programu ju porovna s novou
+    private List<Finding> _checked = [];
     private bool _verifying;
 
     /// <param name="context">kontext editora</param>
@@ -27,18 +31,23 @@ internal partial class AnalysisView : UserControl
     public AnalysisView(EditorContext context, Action<Finding> navigate)
     {
         _ctx = context;
-        _navigate = navigate;
-        InitializeComponent();
-        components?.Add(_refreshTimer);
-        dgvFindings.AutoGenerateColumns = false;
-        _refreshTimer.Tick += (_, _) => RunChecks();
-        ShowFindings([], false);
-    }
+        // zistenia nemaju navrh riesenia - popis hovori, co server urobi
+        HasSolution = false;
+        CanNavigate = true;
+        NavigateEnabled = row => ((FindingRow)row).Finding.Group >= 0;
+        NavigateRequested += (_, e) => navigate(((FindingRow)e.Row).Finding);
 
-    /// <summary>
-    /// Tabulka zisteni (sirky a poradie stlpcov si pamata hlavne okno).
-    /// </summary>
-    public DataGridView Grid => dgvFindings;
+        _verify = new IconToolStripButton
+        {
+            Name = "tsbVerify",
+            Text = Resources.Cmd_VerifyServer,
+            IconName = "document-checkmark",
+            DisplayStyle = ToolStripItemDisplayStyle.ImageAndText
+        };
+        _verify.Click += async (_, _) => await VerifyServerAsync();
+        AddAction(_verify);
+        _refreshTimer.Tick += (_, _) => RunChecks();
+    }
 
     /// <summary>
     /// Pocet zisteni podla zavaznosti (vratane skrytych filtrom).
@@ -65,13 +74,24 @@ internal partial class AnalysisView : UserControl
         if (_verifying)
             return;
 
-        if (_ctx.Workspace is not { } workspace)
-        {
-            ShowFindings([], false);
-            return;
-        }
+        _checked = _ctx.Workspace is { } workspace ? InstallationChecks.Run(workspace) : [];
+        ShowFindings([.. _checked], false);
+    }
 
-        ShowFindings(InstallationChecks.Run(workspace), false);
+    /// <summary>
+    /// Po navrate do programu skontroluje instalaciu znova - subory na disku mohol zmenit iny program. Ak vyjde rovnako,
+    /// zoznam ostane aj s vysledkom overenia kodom servera.
+    /// </summary>
+    public void RefreshIfChanged()
+    {
+        if (_verifying || _refreshTimer.Enabled)
+            return;
+
+        var findings = _ctx.Workspace is { } workspace ? InstallationChecks.Run(workspace) : [];
+        if (findings.SequenceEqual(_checked))
+            return;
+        _checked = findings;
+        ShowFindings([.. findings], false);
     }
 
     /// <summary>
@@ -84,10 +104,11 @@ internal partial class AnalysisView : UserControl
             return;
 
         Log.Information("Kontrola instalacie {DataDir} s overenim kodom servera", workspace.DataDir);
-        var findings = InstallationChecks.Run(workspace);
+        _checked = InstallationChecks.Run(workspace);
+        List<Finding> findings = [.. _checked];
         if (!ServerVerifier.IsAvailable(workspace))
         {
-            findings.Add(new Finding(FindingSeverity.Info, -1, -1, Resources.Place_Server, Resources.Check_ServerMissing));
+            findings.Add(new Finding(FindingSeverity.Info, FindingCodes.ServerUnavailable, -1, -1, Resources.Place_Server, Resources.Check_ServerMissing));
             ShowFindings(findings, false);
             return;
         }
@@ -99,7 +120,7 @@ internal partial class AnalysisView : UserControl
         }
         catch (ServerVerificationException)
         {
-            findings.Add(new Finding(FindingSeverity.Warning, -1, -1, Resources.Place_Server, Resources.Check_ServerFailed));
+            findings.Add(new Finding(FindingSeverity.Warning, FindingCodes.VerifyFailed, -1, -1, Resources.Place_Server, Resources.Check_ServerFailed));
         }
         finally
         {
@@ -111,73 +132,26 @@ internal partial class AnalysisView : UserControl
             ShowFindings(findings, true);
     }
 
+    /// <inheritdoc />
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            _refreshTimer.Dispose();
+        base.Dispose(disposing);
+    }
+
     private void SetVerifying(bool verifying)
     {
         _verifying = verifying;
-        tsbVerify.Enabled = tsbRefresh.Enabled = !verifying;
+        _verify.Enabled = !verifying;
         UseWaitCursor = verifying;
-        tslStatus.Text = verifying ? Resources.Main_Verifying : "";
+        StatusText = verifying ? Resources.Main_Verifying : "";
     }
 
     private void ShowFindings(List<Finding> findings, bool withServer)
     {
         _findings = findings;
-        tsbErrors.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Errors, Count(FindingSeverity.Error));
-        tsbWarnings.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Warnings, Count(FindingSeverity.Warning));
-        tsbInfos.Text = string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Infos, Count(FindingSeverity.Info));
-        tslStatus.Text = withServer ? Resources.Analysis_WithServer : "";
-        Fill();
+        StatusText = withServer ? Resources.Analysis_WithServer : "";
+        ShowProblems(findings.Select(finding => new FindingRow(finding)));
     }
-
-    // riadky podla filtrov; vybrane zistenie ostane vybrane, ak po kontrole ostalo
-    private void Fill()
-    {
-        var selected = dgvFindings.CurrentRow?.DataBoundItem is FindingRow current ? current.Finding : null;
-        var rows = _findings.Where(PassesFilter).OrderBy(finding => finding.Severity).Select(finding => new FindingRow(finding)).ToList();
-        dgvFindings.DataSource = rows;
-
-        var index = selected is null ? -1 : rows.FindIndex(row => row.Finding == selected);
-        if (index >= 0)
-            dgvFindings.CurrentCell = dgvFindings.Rows[index].Cells[cPlace.Index];
-        else
-            dgvFindings.ClearSelection();
-    }
-
-    private bool PassesFilter(Finding finding) => finding.Severity switch
-    {
-        FindingSeverity.Error => tsbErrors.Checked,
-        FindingSeverity.Warning => tsbWarnings.Checked,
-        _ => tsbInfos.Checked
-    };
-
-    private void Navigate(int rowIndex)
-    {
-        if (rowIndex >= 0 && dgvFindings.Rows[rowIndex].DataBoundItem is FindingRow row && row.Finding.Group >= 0)
-            _navigate(row.Finding);
-    }
-
-    // zavaznost ikonou ako v GVDEditore, slovom v popise bunky
-    private void dgvFindings_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
-    {
-        if (e.RowIndex < 0 || e.ColumnIndex != cSeverity.Index || dgvFindings.Rows[e.RowIndex].DataBoundItem is not FindingRow row)
-            return;
-        e.Value = IconImages.For(dgvFindings, row.SeverityIcon);
-        dgvFindings.Rows[e.RowIndex].Cells[e.ColumnIndex].ToolTipText = row.Severity;
-    }
-
-    private void dgvFindings_CellDoubleClick(object? sender, DataGridViewCellEventArgs e) => Navigate(e.RowIndex);
-
-    private void dgvFindings_KeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.KeyCode != Keys.Enter || dgvFindings.CurrentRow is not { } row)
-            return;
-        e.Handled = true;
-        Navigate(row.Index);
-    }
-
-    private void Filter_CheckedChanged(object? sender, EventArgs e) => Fill();
-
-    private void tsbRefresh_Click(object? sender, EventArgs e) => RunChecks();
-
-    private async void tsbVerify_Click(object? sender, EventArgs e) => await VerifyServerAsync();
 }

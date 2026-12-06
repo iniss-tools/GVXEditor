@@ -79,7 +79,7 @@ internal static class InstallationTools
             ordered.Count(finding => finding.Severity == FindingSeverity.Info),
             ordered.Select(finding => new FindingInfo(
                 finding.Severity switch { FindingSeverity.Error => "error", FindingSeverity.Warning => "warning", _ => "info" },
-                finding.Place, finding.Message,
+                finding.Code, finding.Place, finding.Message,
                 finding.Group >= 0 && finding.Group < workspace.Groups.Count ? workspace.Groups[finding.Group].Group.Name : null,
                 finding.Train >= 0 ? finding.Train : null)).ToList());
     }

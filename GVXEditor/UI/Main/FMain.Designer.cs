@@ -114,7 +114,6 @@
             this.tsmimRecent = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tssFile1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmimSave = new ToolsCore.Icons.IconToolStripMenuItem();
-            this.tsmimCheck = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimVerifyServer = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tsmimReload = new ToolsCore.Icons.IconToolStripMenuItem();
             this.tssFile2 = new System.Windows.Forms.ToolStripSeparator();
@@ -608,7 +607,6 @@
             this.tsmimRecent,
             this.tssFile1,
             this.tsmimSave,
-            this.tsmimCheck,
             this.tsmimVerifyServer,
             this.tsmimReload,
             this.tssFile2,
@@ -640,12 +638,6 @@
             resources.ApplyResources(this.tsmimSave, "tsmimSave");
             this.tsmimSave.IconName = "save";
             this.tsmimSave.Name = "tsmimSave";
-            // 
-            // tsmimCheck
-            // 
-            resources.ApplyResources(this.tsmimCheck, "tsmimCheck");
-            this.tsmimCheck.IconName = "document-search";
-            this.tsmimCheck.Name = "tsmimCheck";
             // 
             // tsmimVerifyServer
             // 
@@ -1475,7 +1467,6 @@
         private ToolsCore.Icons.IconToolStripMenuItem tsmimRecent;
         private System.Windows.Forms.ToolStripSeparator tssFile1;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimSave;
-        private ToolsCore.Icons.IconToolStripMenuItem tsmimCheck;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimVerifyServer;
         private ToolsCore.Icons.IconToolStripMenuItem tsmimReload;
         private System.Windows.Forms.ToolStripSeparator tssFile2;

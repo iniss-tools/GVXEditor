@@ -71,7 +71,6 @@ file_menu = menu('tsmiFile', ('&Súbor', '&Soubor'), children=[
     menu('tsmimRecent', ('&Nedávne', '&Nedávné'), 'history'),
     sep('tssFile1'),
     menu('tsmimSave', ('&Uložiť', '&Uložit'), 'save'),
-    menu('tsmimCheck', ('&Skontrolovať inštaláciu', '&Zkontrolovat instalaci'), 'document-search'),
     menu('tsmimVerifyServer', ('Overiť &kódom servera', 'Ověřit &kódem serveru'), 'document-checkmark'),
     menu('tsmimReload', ('O&bnoviť', 'O&bnovit'), 'arrow-reset'),
     sep('tssFile2'),

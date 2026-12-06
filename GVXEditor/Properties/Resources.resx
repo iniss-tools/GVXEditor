@@ -123,15 +123,6 @@
   <data name="AddStation_Title" xml:space="preserve">
     <value>Pridať stanicu do grafikonu {0}</value>
   </data>
-  <data name="Analysis_Errors" xml:space="preserve">
-    <value>Chyby: {0}</value>
-  </data>
-  <data name="Analysis_Infos" xml:space="preserve">
-    <value>Informácie: {0}</value>
-  </data>
-  <data name="Analysis_Warnings" xml:space="preserve">
-    <value>Upozornenia: {0}</value>
-  </data>
   <data name="Analysis_WithServer" xml:space="preserve">
     <value>Vrátane overenia kódom servera</value>
   </data>
@@ -335,9 +326,6 @@
   </data>
   <data name="Cmd_Boards" xml:space="preserve">
     <value>Tabule...</value>
-  </data>
-  <data name="Cmd_Check" xml:space="preserve">
-    <value>Skontrolovať inštaláciu</value>
   </data>
   <data name="Cmd_Compare" xml:space="preserve">
     <value>Porovnať grafikony</value>
@@ -1937,15 +1925,6 @@ Prepísať ich zmenami z GVXEditora? Pri Nie ostanú bez zmeny.</value>
   </data>
   <data name="Setup_UnknownFunction" xml:space="preserve">
     <value>{0}: vzor {1} nie je funkcia LogText.</value>
-  </data>
-  <data name="Severity_Error" xml:space="preserve">
-    <value>Chyba</value>
-  </data>
-  <data name="Severity_Info" xml:space="preserve">
-    <value>Informácia</value>
-  </data>
-  <data name="Severity_Warning" xml:space="preserve">
-    <value>Upozornenie</value>
   </data>
   <data name="StationList_Arrivals" xml:space="preserve">
     <value>Príchody</value>

@@ -9,6 +9,7 @@ using GVXEditor.Properties;
 using GVXEditor.UI.Analysis;
 using GVXEditor.UI.Main;
 using ToolsCore;
+using ToolsCore.Forms.Problems;
 using ToolsCore.Icons;
 using ToolsCore.XML;
 
@@ -130,12 +131,31 @@ public class DockingFormTests
         var all = errors + view.Count(FindingSeverity.Warning) + view.Count(FindingSeverity.Info);
         Assert.IsGreaterThan(0, errors);
         Assert.AreEqual(all, view.Grid.Rows.Count);
-        var errorsButton = Field<IconToolStripButton>(view, "tsbErrors");
-        Assert.AreEqual(string.Format(CultureInfo.CurrentCulture, Resources.Analysis_Errors, errors), errorsButton.Text);
+        var errorsButton = (IconToolStripButton)typeof(ProblemsView).GetField("tsbErrors", Any)!.GetValue(view)!;
+        StringAssert.EndsWith(errorsButton.Text, ": " + errors.ToString(CultureInfo.CurrentCulture));
 
         errorsButton.Checked = false;
 
         Assert.AreEqual(all - errors, view.Grid.Rows.Count);
         Assert.IsNull(navigated);
+    });
+
+    [TestMethod]
+    public void KontrolaInstalacie_NavratDoProgramuZachytiSuborZmenenyZvonka() => Sta(() =>
+    {
+        using var installation = new TestInstallation();
+        installation.Trains("");
+        var context = Context();
+        context.Open(Iniss2Workspace.Load(installation.DataDir));
+        using var view = new AnalysisView(context, _ => { });
+        view.CreateControl();
+        view.RunChecks();
+        var errors = view.Count(FindingSeverity.Error);
+
+        // povinny subor dat doplneny inym programom
+        installation.Write(@"Server\Data\zpozdeni.xml", "<ZPOZDENI />");
+        view.RefreshIfChanged();
+
+        Assert.AreEqual(errors - 1, view.Count(FindingSeverity.Error));
     });
 }

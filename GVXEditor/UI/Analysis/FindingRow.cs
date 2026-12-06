@@ -1,29 +1,35 @@
 using GVXEditor.Domain.Analysis;
-using GVXEditor.Properties;
-using GVXEditor.UI.Controls;
+using ToolsCore.Forms.Problems;
 
 namespace GVXEditor.UI.Analysis;
 
 /// <summary>
-/// Riadok zoznamu zisteni.
+/// Riadok panela Problemy.
 /// </summary>
 /// <param name="Finding">zistenie</param>
-internal sealed record FindingRow(Finding Finding)
+internal sealed record FindingRow(Finding Finding) : IProblemRow
 {
-    /// <summary>Zavaznost slovom (popis ikony).</summary>
-    public string Severity => Finding.Severity switch
+    /// <inheritdoc />
+    public ProblemSeverity Severity => Finding.Severity switch
     {
-        FindingSeverity.Error => Resources.Severity_Error,
-        FindingSeverity.Warning => Resources.Severity_Warning,
-        _ => Resources.Severity_Info
+        FindingSeverity.Error => ProblemSeverity.Error,
+        FindingSeverity.Warning => ProblemSeverity.Warning,
+        _ => ProblemSeverity.Info
     };
 
-    /// <summary>Stavova ikona zavaznosti z banky ikon.</summary>
-    public string SeverityIcon => ProblemList.IconName(Finding.Severity);
+    /// <inheritdoc />
+    public object Key => Finding;
 
-    /// <summary>Miesto zistenia.</summary>
-    public string Place => Finding.Place;
+    /// <inheritdoc />
+    public string Code => Finding.Code;
 
-    /// <summary>Popis.</summary>
-    public string Message => Finding.Message;
+    /// <inheritdoc />
+    public string Description => Finding.Message;
+
+    /// <inheritdoc />
+    /// <remarks>Zistenia nemaju navrh riesenia, panel stlpec nema.</remarks>
+    public string Solution => "";
+
+    /// <inheritdoc />
+    public string Location => Finding.Place;
 }

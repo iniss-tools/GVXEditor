@@ -747,9 +747,6 @@
   <data name="tsmimSave.Text" xml:space="preserve">
     <value>&amp;Uložiť</value>
   </data>
-  <data name="tsmimCheck.Text" xml:space="preserve">
-    <value>&amp;Skontrolovať inštaláciu</value>
-  </data>
   <data name="tsmimVerifyServer.Text" xml:space="preserve">
     <value>Overiť &amp;kódom servera</value>
   </data>
@@ -2219,12 +2216,6 @@
     <value>tsmimSave</value>
   </data>
   <data name="&gt;&gt;tsmimSave.Type" xml:space="preserve">
-    <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;tsmimCheck.Name" xml:space="preserve">
-    <value>tsmimCheck</value>
-  </data>
-  <data name="&gt;&gt;tsmimCheck.Type" xml:space="preserve">
     <value>ToolsCore.Icons.IconToolStripMenuItem, ToolsCore, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tsmimVerifyServer.Name" xml:space="preserve">
